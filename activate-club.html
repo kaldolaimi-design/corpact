@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تفعيل حساب النادي — كورباكت</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Tahoma,Arial,sans-serif;min-height:100vh;background:linear-gradient(135deg,#1C1410,#2A1F18);display:flex;align-items:center;justify-content:center;padding:20px;}
+.wrap{width:100%;max-width:460px;}
+.logo-box{text-align:center;margin-bottom:28px;}
+.logo-ar{font-size:28px;font-weight:900;background:linear-gradient(90deg,#F5A623,#C8410A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.logo-en{font-size:10px;letter-spacing:3px;color:rgba(255,255,255,.3);margin-top:2px;}
+.card{background:#fff;border-radius:24px;padding:36px 32px;box-shadow:0 24px 80px rgba(0,0,0,.5);}
+.steps{display:flex;gap:6px;margin-bottom:24px;}
+.step{flex:1;height:4px;border-radius:4px;background:#EAE4DC;}
+.step.done{background:#C8410A;}
+.card-title{font-size:20px;font-weight:900;color:#1C1410;margin-bottom:4px;}
+.card-sub{font-size:13px;color:#7A8BA8;margin-bottom:24px;line-height:1.5;}
+.club-badge{display:inline-flex;align-items:center;gap:8px;background:#C8410A10;border:1px solid #C8410A33;border-radius:10px;padding:8px 14px;margin-bottom:20px;}
+.club-badge .ico{font-size:18px;}
+.club-badge .name{font-size:14px;font-weight:700;color:#C8410A;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:12px;color:#4A5C78;font-weight:600;margin-bottom:6px;}
+.field input{width:100%;padding:12px 14px;border:1px solid #EAE4DC;border-radius:12px;font-size:14px;color:#1C1410;background:#F7F4F0;outline:none;font-family:inherit;transition:border-color .15s;}
+.field input:focus{border-color:#C8410A;background:#fff;}
+.pass-rules{font-size:11px;color:#7A8BA8;margin-top:8px;line-height:1.7;}
+.pass-rule{display:flex;align-items:center;gap:6px;}
+.pass-rule .dot{width:6px;height:6px;border-radius:50%;background:#EAE4DC;transition:background .2s;}
+.pass-rule.ok .dot{background:#1A7A4A;}
+.pass-rule.ok{color:#1A7A4A;}
+.submit-btn{width:100%;padding:15px;border:none;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;background:linear-gradient(135deg,#1C1410,#3A2820);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.3);margin-bottom:14px;transition:transform .15s;}
+.submit-btn:hover{transform:translateY(-1px);}
+.error-msg{background:#E0305018;border:1px solid #E0305033;border-radius:10px;padding:10px 14px;font-size:13px;color:#E03050;font-weight:600;margin-bottom:14px;display:none;}
+.next-steps{background:#F7F4F0;border-radius:14px;padding:16px 20px;text-align:right;margin-bottom:24px;}
+.ns-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;font-size:13px;color:#4A3828;}
+.ns-item:last-child{margin-bottom:0;}
+.ns-num{width:22px;height:22px;border-radius:50%;background:#C8410A;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo-box">
+    <div class="logo-ar">كورباكت</div>
+    <div class="logo-en">CORPACT</div>
+  </div>
+  <div class="card">
+
+    <!-- Step 1: Set password -->
+    <div id="s1">
+      <div class="steps"><div class="step done"></div><div class="step" id="st2"></div><div class="step" id="st3"></div></div>
+      <div class="card-title">تفعيل حساب النادي</div>
+      <div class="card-sub">تمت الموافقة على انضمام ناديك! حدّد كلمة مرور لحسابك.</div>
+
+      <div class="club-badge"><div class="ico">🏟️</div><div class="name">نادي الرياضة الحديثة</div></div>
+
+      <div class="error-msg" id="err1"></div>
+
+      <div class="field">
+        <label>البريد الإلكتروني للنادي</label>
+        <input type="email" value="info@club.com" readonly style="color:#7A8BA8;cursor:not-allowed;" dir="ltr">
+      </div>
+
+      <div class="field">
+        <label>كلمة المرور الجديدة</label>
+        <input type="password" id="p1" placeholder="8 رموز على الأقل" oninput="checkPass(this.value)">
+        <div class="pass-rules">
+          <div class="pass-rule" id="r-len"><div class="dot"></div> 8 رموز على الأقل</div>
+          <div class="pass-rule" id="r-num"><div class="dot"></div> يحتوي على رقم</div>
+          <div class="pass-rule" id="r-let"><div class="dot"></div> يحتوي على حرف</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>تأكيد كلمة المرور</label>
+        <input type="password" id="p2" placeholder="أعد كتابة كلمة المرور">
+      </div>
+
+      <button class="submit-btn" onclick="step1()">تفعيل الحساب ←</button>
+    </div>
+
+    <!-- Step 2: Setup intro -->
+    <div id="s2" style="display:none;">
+      <div class="steps"><div class="step done"></div><div class="step done"></div><div class="step" id="st3b"></div></div>
+      <div class="card-title">مرحباً في كورباكت 🎉</div>
+      <div class="card-sub">حسابك مفعّل. إليك خطوات الإعداد الأولى:</div>
+      <div class="next-steps">
+        <div class="ns-item"><div class="ns-num">1</div><span>أضف ملاعبك وحدد أنواع الرياضات وأسعار كل مدة</span></div>
+        <div class="ns-item"><div class="ns-num">2</div><span>ستبدأ طلبات الحجز من الشركات تصلك تلقائياً</span></div>
+        <div class="ns-item"><div class="ns-num">3</div><span>اقبل أو رفض أو اقترح وقتاً بديلاً لكل طلب</span></div>
+        <div class="ns-item"><div class="ns-num">4</div><span>تابع إيراداتك وتسوياتك من صفحة التسويات</span></div>
+      </div>
+      <button class="submit-btn" onclick="step2()">ابدأ إعداد الملاعب ←</button>
+    </div>
+
+    <!-- Step 3: Done -->
+    <div id="s3" style="display:none;">
+      <div class="steps"><div class="step done"></div><div class="step done"></div><div class="step done"></div></div>
+      <div style="text-align:center;">
+        <div style="font-size:60px;margin-bottom:16px;">🏟️</div>
+        <div style="font-size:22px;font-weight:900;color:#1C1410;margin-bottom:8px;">ناديك جاهز!</div>
+        <div style="font-size:14px;color:#7A8BA8;margin-bottom:28px;">ستُحوَّل الآن لبوابة النادي لإضافة ملاعبك وأسعارك</div>
+        <button class="submit-btn" onclick="window.location.href='club.html'">الدخول لبوابة النادي ←</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+<script>
+function checkPass(v){
+  tog('r-len',v.length>=8);
+  tog('r-num',/\d/.test(v));
+  tog('r-let',/[a-zA-Z\u0600-\u06FF]/.test(v));
+}
+function tog(id,ok){
+  var el=document.getElementById(id);
+  el.classList.toggle('ok',ok);
+  el.querySelector('.dot').style.background=ok?'#1A7A4A':'#EAE4DC';
+}
+function step1(){
+  var p1=document.getElementById('p1').value;
+  var p2=document.getElementById('p2').value;
+  var err=document.getElementById('err1');
+  err.style.display='none';
+  if(p1.length<8){err.textContent='كلمة المرور يجب أن تكون 8 رموز على الأقل';err.style.display='block';return;}
+  if(p1!==p2){err.textContent='كلمتا المرور غير متطابقتين';err.style.display='block';return;}
+  document.getElementById('s1').style.display='none';
+  document.getElementById('s2').style.display='block';
+  document.getElementById('st2').classList.add('done');
+}
+function step2(){
+  document.getElementById('s2').style.display='none';
+  document.getElementById('s3').style.display='block';
+  document.getElementById('st3b').classList.add('done');
+}
+</script>
+</body>
+</html>

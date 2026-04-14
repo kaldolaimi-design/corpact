@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كورباكت — لوحة الأدمن</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Tahoma,Arial,sans-serif;background:#0F1117;color:#E8EAF0;display:flex;min-height:100vh;}
+
+/* Sidebar */
+.sidebar{width:230px;flex-shrink:0;background:#161B27;min-height:100vh;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:hidden;transition:width .25s;border-left:1px solid #232A3E;}
+.sidebar.small{width:64px;}
+.logo{padding:24px 18px 20px;border-bottom:1px solid #232A3E;}
+.logo .ar{font-size:18px;font-weight:900;background:linear-gradient(90deg,#009E82,#D4820A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.logo .en{font-size:9px;color:rgba(255,255,255,.25);letter-spacing:2px;margin-top:2px;}
+.logo .tag{display:inline-block;background:#E0305020;color:#E03050;font-size:9px;font-weight:700;padding:2px 8px;border-radius:20px;margin-top:6px;letter-spacing:1px;}
+.admin-info{padding:14px 18px;border-bottom:1px solid #232A3E;display:flex;align-items:center;gap:10px;}
+.admin-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#E03050,#B8001A);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;}
+.admin-name{font-size:12px;font-weight:700;color:#fff;}
+.admin-role{font-size:10px;color:rgba(255,255,255,.35);}
+nav{flex:1;padding:12px 8px;overflow-y:auto;}
+.ni{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;margin:2px 0;cursor:pointer;border-right:3px solid transparent;font-size:13px;color:rgba(255,255,255,.5);white-space:nowrap;transition:all .15s;}
+.ni:hover{background:rgba(255,255,255,.04);color:rgba(255,255,255,.8);}
+.ni.on{background:rgba(255,255,255,.07);color:#fff;font-weight:700;border-right-color:#E03050;}
+.ni .nl{flex:1;}
+.ni .nb{background:#E03050;color:#fff;font-size:10px;font-weight:700;padding:1px 7px;border-radius:20px;}
+.ni .nb.green{background:#009E82;}
+.tog{padding:14px 18px;border-top:1px solid #232A3E;cursor:pointer;color:rgba(255,255,255,.25);font-size:16px;text-align:left;}
+
+/* Main */
+.main{flex:1;padding:32px 28px;overflow-y:auto;background:#0F1117;}
+.sc{display:none;}.sc.on{display:block;}
+.page-title{font-size:22px;font-weight:900;color:#fff;margin-bottom:4px;}
+.page-sub{font-size:13px;color:#6B7A99;margin-bottom:28px;}
+
+/* Cards */
+.stat-row{display:flex;gap:14px;margin-bottom:24px;flex-wrap:wrap;}
+.stat{background:#161B27;border:1px solid #232A3E;border-radius:16px;padding:20px;flex:1;min-width:140px;}
+.stat .ico{font-size:22px;margin-bottom:10px;}
+.stat .val{font-size:28px;font-weight:900;margin-bottom:4px;}
+.stat .lbl{font-size:12px;color:#6B7A99;font-weight:600;}
+.stat .chg{font-size:11px;margin-top:4px;}
+.card{background:#161B27;border:1px solid #232A3E;border-radius:16px;padding:20px;margin-bottom:16px;}
+.card-title{font-size:14px;font-weight:800;color:#fff;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;}
+
+/* Table */
+table{width:100%;border-collapse:collapse;}
+th{text-align:right;padding:11px 16px;background:#0F1117;font-size:11px;color:#6B7A99;font-weight:700;border-bottom:1px solid #232A3E;}
+td{padding:14px 16px;border-bottom:1px solid #1C2235;font-size:13px;color:#C8D0E0;vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:#1C2235;}
+
+/* Badges */
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+.b-pending{background:#D4820A20;color:#D4820A;}
+.b-active{background:#009E8220;color:#009E82;}
+.b-rejected{background:#E0305020;color:#E03050;}
+.b-review{background:#5B7EFF20;color:#5B7EFF;}
+
+/* Action buttons */
+.act-btn{padding:5px 12px;border-radius:8px;border:none;cursor:pointer;font-size:12px;font-weight:700;font-family:inherit;transition:all .15s;}
+.btn-approve{background:#009E8220;color:#009E82;border:1px solid #009E8244;}
+.btn-approve:hover{background:#009E82;color:#fff;}
+.btn-reject{background:#E0305020;color:#E03050;border:1px solid #E0305044;}
+.btn-reject:hover{background:#E03050;color:#fff;}
+.btn-view{background:#5B7EFF20;color:#5B7EFF;border:1px solid #5B7EFF44;}
+.btn-view:hover{background:#5B7EFF;color:#fff;}
+
+/* Filter */
+.fbtn{padding:7px 14px;border-radius:20px;border:1px solid #232A3E;background:transparent;color:#6B7A99;font-size:12px;cursor:pointer;font-family:inherit;margin-left:8px;margin-bottom:8px;transition:all .15s;}
+.fbtn.on{background:#E03050;color:#fff;border-color:#E03050;}
+
+/* Revenue chart bars */
+.rev-bar-wrap{display:flex;align-items:flex-end;gap:6px;height:100px;margin-bottom:8px;}
+.rev-bar{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#E03050,#B8001A);min-width:0;transition:height .4s;}
+.rev-label{display:flex;gap:6px;justify-content:space-around;}
+.rev-label span{flex:1;text-align:center;font-size:10px;color:#6B7A99;}
+
+/* Detail panel */
+.detail-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;align-items:center;justify-content:center;}
+.detail-overlay.open{display:flex;}
+.detail-panel{background:#161B27;border:1px solid #232A3E;border-radius:20px;padding:28px;width:480px;max-width:90vw;max-height:80vh;overflow-y:auto;}
+.detail-panel h3{font-size:17px;font-weight:800;color:#fff;margin-bottom:20px;display:flex;justify-content:space-between;}
+.detail-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #232A3E;font-size:13px;}
+.detail-row:last-of-type{border-bottom:none;}
+.detail-row .k{color:#6B7A99;}
+.detail-row .v{color:#E8EAF0;font-weight:600;text-align:left;}
+.close-btn{background:transparent;border:none;color:#6B7A99;font-size:20px;cursor:pointer;padding:0;}
+.panel-actions{display:flex;gap:10px;margin-top:20px;}
+.panel-actions button{flex:1;padding:11px;border-radius:12px;border:none;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;}
+.pa-approve{background:#009E82;color:#fff;}
+.pa-reject{background:#E0305020;color:#E03050;border:1px solid #E0305044;}
+
+input,select{font-family:inherit;}
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sb">
+  <div class="logo">
+    <div class="ar">كورباكت</div>
+    <div class="en">CORPACT</div>
+    <div class="tag">ADMIN</div>
+  </div>
+  <div class="admin-info">
+    <div class="admin-avatar">م</div>
+    <div><div class="admin-name">مشرف النظام</div><div class="admin-role">Super Admin</div></div>
+  </div>
+  <nav>
+    <div class="ni on" onclick="go('dash',this)"><span>📊</span><span class="nl">لوحة التحكم</span></div>
+    <div class="ni" onclick="go('companies',this)"><span>🏢</span><span class="nl">الشركات</span><span class="nb">3</span></div>
+    <div class="ni" onclick="go('clubs',this)"><span>🏟️</span><span class="nl">الأندية</span><span class="nb">2</span></div>
+    <div class="ni" onclick="go('employees',this)"><span>👥</span><span class="nl">الموظفون</span></div>
+    <div class="ni" onclick="go('events',this)"><span>📅</span><span class="nl">الفعاليات</span></div>
+    <div class="ni" onclick="go('revenue',this)"><span>💰</span><span class="nl">الإيرادات</span></div>
+    <div class="ni" onclick="go('notifs',this)"><span>🔔</span><span class="nl">الإشعارات</span><span class="nb">5</span></div>
+    <div style="margin-top:auto;padding-top:12px;border-top:1px solid #232A3E;margin:16px 4px 0;">
+      <a href="login.html" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;font-size:13px;color:rgba(255,255,255,.4);text-decoration:none;transition:all .15s;" onmouseover="this.style.background='rgba(255,255,255,.04)'" onmouseout="this.style.background='transparent'"><span>🚪</span><span>تسجيل الخروج</span></a>
+    </div>
+  </nav>
+  <div class="tog" onclick="togSB()">→</div>
+</div>
+
+<div class="main">
+
+<!-- ═══ DASHBOARD ═══ -->
+<div class="sc on" id="dash">
+  <div class="page-title">لوحة التحكم</div>
+  <div class="page-sub">نظرة عامة على المنصة — أبريل 2026</div>
+
+  <div class="stat-row">
+    <div class="stat" style="border-top:3px solid #009E82;">
+      <div class="ico">🏢</div><div class="val" style="color:#009E82;">12</div>
+      <div class="lbl">شركة مفعّلة</div>
+      <div class="chg" style="color:#009E82;">+2 هذا الشهر</div>
+    </div>
+    <div class="stat" style="border-top:3px solid #5B7EFF;">
+      <div class="ico">🏟️</div><div class="val" style="color:#5B7EFF;">8</div>
+      <div class="lbl">نادٍ مفعّل</div>
+      <div class="chg" style="color:#5B7EFF;">+1 هذا الشهر</div>
+    </div>
+    <div class="stat" style="border-top:3px solid #D4820A;">
+      <div class="ico">👥</div><div class="val" style="color:#D4820A;">847</div>
+      <div class="lbl">موظف مسجّل</div>
+      <div class="chg" style="color:#D4820A;">+63 هذا الشهر</div>
+    </div>
+    <div class="stat" style="border-top:3px solid #E03050;">
+      <div class="ico">💰</div><div class="val" style="color:#E03050;">42,300</div>
+      <div class="lbl">إيرادات الشهر (ريال)</div>
+      <div class="chg" style="color:#E03050;">+18% عن الشهر السابق</div>
+    </div>
+    <div class="stat" style="border-top:3px solid #C8A600;">
+      <div class="ico">⏳</div><div class="val" style="color:#C8A600;">5</div>
+      <div class="lbl">طلبات تحتاج مراجعة</div>
+      <div class="chg" style="color:#C8A600;">3 شركة · 2 نادي</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:16px;">
+    <div class="card">
+      <div class="card-title">إيرادات آخر 6 أشهر (ريال)</div>
+      <div class="rev-bar-wrap">
+        <div class="rev-bar" style="height:40%;"></div>
+        <div class="rev-bar" style="height:55%;"></div>
+        <div class="rev-bar" style="height:48%;"></div>
+        <div class="rev-bar" style="height:70%;"></div>
+        <div class="rev-bar" style="height:85%;background:linear-gradient(180deg,#D4820A,#A05800);"></div>
+        <div class="rev-bar" style="height:100%;background:linear-gradient(180deg,#E03050,#B8001A);"></div>
+      </div>
+      <div class="rev-label">
+        <span>نوفمبر</span><span>ديسمبر</span><span>يناير</span><span>فبراير</span><span>مارس</span><span>أبريل</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">آخر الطلبات</div>
+      <div onclick="openPanel('company','شركة المستقبل للتقنية')" style="background:#0F1117;border:1px solid #232A3E;border-right:3px solid #D4820A;border-radius:10px;padding:10px 12px;cursor:pointer;margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:3px;"><span style="font-size:13px;font-weight:700;color:#fff;">شركة المستقبل للتقنية</span><span class="badge b-pending">⏳ معلق</span></div>
+        <div style="font-size:11px;color:#6B7A99;">شركة · منذ 2 ساعة</div>
+      </div>
+      <div onclick="openPanel('club','نادي الأبطال')" style="background:#0F1117;border:1px solid #232A3E;border-right:3px solid #D4820A;border-radius:10px;padding:10px 12px;cursor:pointer;margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:3px;"><span style="font-size:13px;font-weight:700;color:#fff;">نادي الأبطال</span><span class="badge b-pending">⏳ معلق</span></div>
+        <div style="font-size:11px;color:#6B7A99;">نادي · منذ 5 ساعات</div>
+      </div>
+      <div onclick="openPanel('company','مجموعة الريادة')" style="background:#0F1117;border:1px solid #232A3E;border-right:3px solid #5B7EFF;border-radius:10px;padding:10px 12px;cursor:pointer;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:3px;"><span style="font-size:13px;font-weight:700;color:#fff;">مجموعة الريادة</span><span class="badge b-review">🔍 قيد المراجعة</span></div>
+        <div style="font-size:11px;color:#6B7A99;">شركة · منذ يوم</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">أكثر الشركات نشاطاً</div>
+    <table>
+      <thead><tr><th>الشركة</th><th>الموظفون</th><th>الفعاليات</th><th>الإنفاق</th><th>الحالة</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:700;color:#fff;">شركة التقنية المتقدمة</td><td>120</td><td style="color:#009E82;font-weight:700;">9</td><td style="color:#D4820A;font-weight:700;">12,400 ر</td><td><span class="badge b-active">● نشط</span></td></tr>
+        <tr><td style="font-weight:700;color:#fff;">شركة الأفق للاستشارات</td><td>85</td><td style="color:#009E82;font-weight:700;">6</td><td style="color:#D4820A;font-weight:700;">8,200 ر</td><td><span class="badge b-active">● نشط</span></td></tr>
+        <tr><td style="font-weight:700;color:#fff;">بنك الجزيرة</td><td>340</td><td style="color:#009E82;font-weight:700;">14</td><td style="color:#D4820A;font-weight:700;">18,600 ر</td><td><span class="badge b-active">● نشط</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ COMPANIES ═══ -->
+<div class="sc" id="companies">
+  <div class="page-title">إدارة الشركات</div>
+  <div class="page-sub">12 شركة مفعّلة · 3 طلبات معلقة</div>
+  <div style="margin-bottom:16px;">
+    <button class="fbtn on" onclick="filt(this,'all','.co-row')">الكل</button>
+    <button class="fbtn" onclick="filt(this,'معلق','.co-row')">معلق</button>
+    <button class="fbtn" onclick="filt(this,'نشط','.co-row')">نشط</button>
+    <button class="fbtn" onclick="filt(this,'مرفوض','.co-row')">مرفوض</button>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden;">
+    <table>
+      <thead><tr><th>الشركة</th><th>القطاع</th><th>الموظفون</th><th>مسؤول HR</th><th>تاريخ الطلب</th><th>الحالة</th><th>إجراء</th></tr></thead>
+      <tbody>
+        <tr class="co-row" data-s="معلق">
+          <td><div style="font-weight:700;color:#fff;">شركة المستقبل للتقنية</div><div style="font-size:10px;color:#6B7A99;">future-tech.com</div></td>
+          <td style="color:#C8D0E0;">تقنية المعلومات</td><td>200</td>
+          <td><div style="font-size:12px;">سلطان الدوسري</div><div style="font-size:10px;color:#6B7A99;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="abd8dec7dfcac5ebcddedfded9ce86dfcec8c385c8c4c6">[email&#160;protected]</a></div></td>
+          <td style="font-size:12px;color:#6B7A99;">اليوم 9:30 ص</td>
+          <td><span class="badge b-pending">⏳ معلق</span></td>
+          <td><div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="act-btn btn-approve" onclick="approveItem(this,'co-row')">قبول</button>
+            <button class="act-btn btn-reject" onclick="rejectItem(this,'co-row')">رفض</button>
+            <button class="act-btn btn-view" onclick="openPanel('company','شركة المستقبل للتقنية')">تفاصيل</button>
+          </div></td>
+        </tr>
+        <tr class="co-row" data-s="معلق">
+          <td><div style="font-weight:700;color:#fff;">مجموعة الريادة</div><div style="font-size:10px;color:#6B7A99;">riyadah.sa</div></td>
+          <td style="color:#C8D0E0;">التجزئة</td><td>450</td>
+          <td><div style="font-size:12px;">منال العصيمي</div><div style="font-size:10px;color:#6B7A99;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="066e7446746f7f6762676e287567">[email&#160;protected]</a></div></td>
+          <td style="font-size:12px;color:#6B7A99;">أمس 3:00 م</td>
+          <td><span class="badge b-review">🔍 مراجعة</span></td>
+          <td><div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="act-btn btn-approve" onclick="approveItem(this,'co-row')">قبول</button>
+            <button class="act-btn btn-reject" onclick="rejectItem(this,'co-row')">رفض</button>
+            <button class="act-btn btn-view" onclick="openPanel('company','مجموعة الريادة')">تفاصيل</button>
+          </div></td>
+        </tr>
+        <tr class="co-row" data-s="معلق">
+          <td><div style="font-weight:700;color:#fff;">شركة نماء للاستثمار</div><div style="font-size:10px;color:#6B7A99;">namaa.com</div></td>
+          <td style="color:#C8D0E0;">المالية</td><td>130</td>
+          <td><div style="font-size:12px;">فاطمة الزهراني</div><div style="font-size:10px;color:#6B7A99;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2f475d6f414e424e4e014c4042">[email&#160;protected]</a></div></td>
+          <td style="font-size:12px;color:#6B7A99;">منذ يومين</td>
+          <td><span class="badge b-pending">⏳ معلق</span></td>
+          <td><div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="act-btn btn-approve" onclick="approveItem(this,'co-row')">قبول</button>
+            <button class="act-btn btn-reject" onclick="rejectItem(this,'co-row')">رفض</button>
+            <button class="act-btn btn-view" onclick="openPanel('company','شركة نماء للاستثمار')">تفاصيل</button>
+          </div></td>
+        </tr>
+        <tr class="co-row" data-s="نشط">
+          <td><div style="font-weight:700;color:#fff;">شركة التقنية المتقدمة</div><div style="font-size:10px;color:#6B7A99;">techco.com</div></td>
+          <td style="color:#C8D0E0;">تقنية المعلومات</td><td>120</td>
+          <td><div style="font-size:12px;">نورة السعيد</div><div style="font-size:10px;color:#6B7A99;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c9a1bb89bdacaaa1aaa6e7aaa6a4">[email&#160;protected]</a></div></td>
+          <td style="font-size:12px;color:#6B7A99;">15 مارس 2026</td>
+          <td><span class="badge b-active">● نشط</span></td>
+          <td><button class="act-btn btn-view" onclick="openPanel('company','شركة التقنية المتقدمة')">تفاصيل</button></td>
+        </tr>
+        <tr class="co-row" data-s="نشط">
+          <td><div style="font-weight:700;color:#fff;">بنك الجزيرة</div><div style="font-size:10px;color:#6B7A99;">bankaljazira.com</div></td>
+          <td style="color:#C8D0E0;">البنوك</td><td>340</td>
+          <td><div style="font-size:12px;">خالد المطيري</div><div style="font-size:10px;color:#6B7A99;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="573f25173536393c363b3d362d3e25367934383a">[email&#160;protected]</a></div></td>
+          <td style="font-size:12px;color:#6B7A99;">2 فبراير 2026</td>
+          <td><span class="badge b-active">● نشط</span></td>
+          <td><button class="act-btn btn-view" onclick="openPanel('company','بنك الجزيرة')">تفاصيل</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ CLUBS ═══ -->
+<div class="sc" id="clubs">
+  <div class="page-title">إدارة الأندية</div>
+  <div class="page-sub">8 أندية مفعّلة · 2 طلبات معلقة</div>
+  <div style="margin-bottom:16px;">
+    <button class="fbtn on" onclick="filt(this,'all','.cl-row')">الكل</button>
+    <button class="fbtn" onclick="filt(this,'معلق','.cl-row')">معلق</button>
+    <button class="fbtn" onclick="filt(this,'نشط','.cl-row')">نشط</button>
+    <button class="fbtn" onclick="filt(this,'مرفوض','.cl-row')">مرفوض</button>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden;">
+    <table>
+      <thead><tr><th>النادي</th><th>المدينة</th><th>الرياضات</th><th>الملاعب</th><th>مسؤول النادي</th><th>الحالة</th><th>إجراء</th></tr></thead>
+      <tbody>
+        <tr class="cl-row" data-s="معلق">
+          <td><div style="font-weight:700;color:#fff;">نادي الأبطال</div><div style="font-size:10px;color:#6B7A99;">منذ 5 ساعات</div></td>
+          <td style="color:#C8D0E0;">الرياض</td>
+          <td><span style="font-size:12px;">🎾 بادل · تنس</span></td><td>6</td>
+          <td><div style="font-size:12px;">تركي الشمري</div><div style="font-size:10px;color:#6B7A99;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6a03040c052a0b081e0b0b0644090507">[email&#160;protected]</a></div></td>
+          <td><span class="badge b-pending">⏳ معلق</span></td>
+          <td><div style="display:flex;gap:6px;">
+            <button class="act-btn btn-approve" onclick="approveItem(this,'cl-row')">قبول</button>
+            <button class="act-btn btn-reject" onclick="rejectItem(this,'cl-row')">رفض</button>
+            <button class="act-btn btn-view" onclick="openPanel('club','نادي الأبطال')">تفاصيل</button>
+          </div></td>
+        </tr>
+        <tr class="cl-row" data-s="معلق">
+          <td><div style="font-weight:700;color:#fff;">ملاعب النخيل</div><div style="font-size:10px;color:#6B7A99;">منذ يوم</div></td>
+          <td style="color:#C8D0E0;">جدة</td>
+          <td><span style="font-size:12px;">🎾 بادل · ⚽ كرة قدم</span></td><td>4</td>
+          <td><div style="font-size:12px;">أمجد القحطاني</div><div style="font-size:10px;color:#6B7A99;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="80e9eee6efc0eee1ebe8e5e5ecaee3efed">[email&#160;protected]</a></div></td>
+          <td><span class="badge b-pending">⏳ معلق</span></td>
+          <td><div style="display:flex;gap:6px;">
+            <button class="act-btn btn-approve" onclick="approveItem(this,'cl-row')">قبول</button>
+            <button class="act-btn btn-reject" onclick="rejectItem(this,'cl-row')">رفض</button>
+            <button class="act-btn btn-view" onclick="openPanel('club','ملاعب النخيل')">تفاصيل</button>
+          </div></td>
+        </tr>
+        <tr class="cl-row" data-s="نشط">
+          <td><div style="font-weight:700;color:#fff;">نادي الرياضة الحديثة</div><div style="font-size:10px;color:#6B7A99;">حي النرجس</div></td>
+          <td style="color:#C8D0E0;">الرياض</td>
+          <td><span style="font-size:12px;">🎾 بادل · تنس</span></td><td>4</td>
+          <td><div style="font-size:12px;">محمد العتيبي</div><div style="font-size:10px;color:#6B7A99;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d5bcbbb3ba95b6b9a0b7fbb6bab8">[email&#160;protected]</a></div></td>
+          <td><span class="badge b-active">● نشط</span></td>
+          <td><button class="act-btn btn-view" onclick="openPanel('club','نادي الرياضة الحديثة')">تفاصيل</button></td>
+        </tr>
+        <tr class="cl-row" data-s="نشط">
+          <td><div style="font-weight:700;color:#fff;">ملاعب الفيصلية</div><div style="font-size:10px;color:#6B7A99;">الملز</div></td>
+          <td style="color:#C8D0E0;">الرياض</td>
+          <td><span style="font-size:12px;">⚽ كرة قدم</span></td><td>3</td>
+          <td><div style="font-size:12px;">سعد الحربي</div><div style="font-size:10px;color:#6B7A99;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d1b8bfb7be91b7b0b8a2b0bdb8b0b9ffb2bebc">[email&#160;protected]</a></div></td>
+          <td><span class="badge b-active">● نشط</span></td>
+          <td><button class="act-btn btn-view" onclick="openPanel('club','ملاعب الفيصلية')">تفاصيل</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ EMPLOYEES ═══ -->
+<div class="sc" id="employees">
+  <div class="page-title">الموظفون</div>
+  <div class="page-sub">847 موظف مسجّل على المنصة</div>
+  <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+    <input placeholder="🔍  ابحث باسم الموظف أو الشركة..." style="flex:1;min-width:200px;padding:10px 14px;background:#161B27;border:1px solid #232A3E;border-radius:10px;font-size:13px;color:#E8EAF0;outline:none;direction:rtl;">
+    <select style="padding:10px 14px;background:#161B27;border:1px solid #232A3E;border-radius:10px;font-size:13px;color:#E8EAF0;outline:none;direction:rtl;">
+      <option>كل الشركات</option>
+      <option>شركة التقنية المتقدمة</option>
+      <option>بنك الجزيرة</option>
+      <option>شركة الأفق</option>
+    </select>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden;">
+    <table>
+      <thead><tr><th>الموظف</th><th>الشركة</th><th>المجتمعات</th><th>الفعاليات</th><th>تاريخ التسجيل</th><th>الحالة</th></tr></thead>
+      <tbody>
+        <tr><td><div style="font-weight:700;color:#fff;">أحمد العمري</div><div style="font-size:10px;color:#6B7A99;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="0e6f66636b6a4e7a6b6d666d61206d6163">[email&#160;protected]</a></div></td><td style="color:#C8D0E0;">التقنية المتقدمة</td><td>2</td><td style="color:#009E82;font-weight:700;">12</td><td style="font-size:12px;color:#6B7A99;">15 مارس</td><td><span class="badge b-active">● نشط</span></td></tr>
+        <tr><td><div style="font-weight:700;color:#fff;">سارة الغامدي</div><div style="font-size:10px;color:#6B7A99;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c0b3a1b2a180b4a5a3a8a3afeea3afad">[email&#160;protected]</a></div></td><td style="color:#C8D0E0;">التقنية المتقدمة</td><td>2</td><td style="color:#009E82;font-weight:700;">8</td><td style="font-size:12px;color:#6B7A99;">16 مارس</td><td><span class="badge b-active">● نشط</span></td></tr>
+        <tr><td><div style="font-weight:700;color:#fff;">فهد الحربي</div><div style="font-size:10px;color:#6B7A99;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6107000900052115040209020e4f020e0c">[email&#160;protected]</a></div></td><td style="color:#C8D0E0;">التقنية المتقدمة</td><td>1</td><td style="color:#009E82;font-weight:700;">15</td><td style="font-size:12px;color:#6B7A99;">15 مارس</td><td><span class="badge b-active">● نشط</span></td></tr>
+        <tr><td><div style="font-weight:700;color:#fff;">نورة القحطاني</div><div style="font-size:10px;color:#6B7A99;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="630d0c1611022301020d08020f0902190a11024d000c0e">[email&#160;protected]</a></div></td><td style="color:#C8D0E0;">بنك الجزيرة</td><td>3</td><td style="color:#009E82;font-weight:700;">21</td><td style="font-size:12px;color:#6B7A99;">3 فبراير</td><td><span class="badge b-active">● نشط</span></td></tr>
+        <tr><td><div style="font-weight:700;color:#fff;">خالد البقمي</div><div style="font-size:10px;color:#6B7A99;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d5bebdb4b9bcb195a1b0b6bdb6bafbb6bab8">[email&#160;protected]</a></div></td><td style="color:#C8D0E0;">التقنية المتقدمة</td><td>1</td><td style="color:#6B7A99;font-weight:700;">0</td><td style="font-size:12px;color:#6B7A99;">20 مارس</td><td><span class="badge b-rejected">● غير نشط</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ EVENTS ═══ -->
+<div class="sc" id="events">
+  <div class="page-title">الفعاليات</div>
+  <div class="page-sub">مجموع الفعاليات على المنصة</div>
+  <div style="margin-bottom:16px;">
+    <button class="fbtn on" onclick="filt(this,'all','.ev-row')">الكل</button>
+    <button class="fbtn" onclick="filt(this,'مفتوحة','.ev-row')">مفتوحة</button>
+    <button class="fbtn" onclick="filt(this,'مؤكدة','.ev-row')">مؤكدة</button>
+    <button class="fbtn" onclick="filt(this,'منتهية','.ev-row')">منتهية</button>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden;">
+    <table>
+      <thead><tr><th>الفعالية</th><th>الشركة</th><th>النادي</th><th>التاريخ</th><th>اللاعبون</th><th>المبلغ</th><th>الحالة</th></tr></thead>
+      <tbody>
+        <tr class="ev-row" data-s="مفتوحة"><td><span style="font-weight:600;color:#fff;">🎾 بادل</span></td><td style="color:#C8D0E0;">التقنية المتقدمة</td><td style="color:#C8D0E0;">نادي الرياضة الحديثة</td><td style="font-size:12px;color:#6B7A99;">الأحد 6 أبريل · 7م</td><td>3/4</td><td style="color:#D4820A;font-weight:700;">240 ر</td><td><span class="badge b-pending">انتظار النادي</span></td></tr>
+        <tr class="ev-row" data-s="مؤكدة"><td><span style="font-weight:600;color:#fff;">⚽ كرة قدم</span></td><td style="color:#C8D0E0;">التقنية المتقدمة</td><td style="color:#C8D0E0;">ملاعب الفيصلية</td><td style="font-size:12px;color:#6B7A99;">الثلاثاء 8 أبريل · 6م</td><td>10/10</td><td style="color:#D4820A;font-weight:700;">300 ر</td><td><span class="badge b-active">✅ مؤكدة</span></td></tr>
+        <tr class="ev-row" data-s="مفتوحة"><td><span style="font-weight:600;color:#fff;">🎾 بادل</span></td><td style="color:#C8D0E0;">بنك الجزيرة</td><td style="color:#C8D0E0;">نادي الرياضة الحديثة</td><td style="font-size:12px;color:#6B7A99;">الخميس 10 أبريل · 8م</td><td>2/4</td><td style="color:#D4820A;font-weight:700;">240 ر</td><td><span class="badge b-review">🔍 مفتوحة</span></td></tr>
+        <tr class="ev-row" data-s="منتهية"><td><span style="font-weight:600;color:#fff;">🎾 تنس</span></td><td style="color:#C8D0E0;">بنك الجزيرة</td><td style="color:#C8D0E0;">نادي الرياضة الحديثة</td><td style="font-size:12px;color:#6B7A99;">الأحد 30 مارس · 6م</td><td>4/4</td><td style="color:#009E82;font-weight:700;">280 ر</td><td><span class="badge b-active">✅ منتهية</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ REVENUE ═══ -->
+<div class="sc" id="revenue">
+  <div class="page-title">الإيرادات</div>
+  <div class="page-sub">إيرادات المنصة — عمولة على كل حجز</div>
+  <div class="stat-row">
+    <div class="stat" style="border-top:3px solid #E03050;"><div class="ico">💰</div><div class="val" style="color:#E03050;">42,300</div><div class="lbl">إيرادات أبريل (ريال)</div></div>
+    <div class="stat" style="border-top:3px solid #009E82;"><div class="ico">✅</div><div class="val" style="color:#009E82;">31,200</div><div class="lbl">مُحصَّل</div></div>
+    <div class="stat" style="border-top:3px solid #D4820A;"><div class="ico">⏳</div><div class="val" style="color:#D4820A;">11,100</div><div class="lbl">في انتظار التحصيل</div></div>
+    <div class="stat" style="border-top:3px solid #5B7EFF;"><div class="ico">📈</div><div class="val" style="color:#5B7EFF;">+18%</div><div class="lbl">نمو عن الشهر السابق</div></div>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden;">
+    <div style="padding:16px 20px;border-bottom:1px solid #232A3E;font-size:14px;font-weight:700;color:#fff;">تفصيل الإيرادات حسب الشركة</div>
+    <table>
+      <thead><tr><th>الشركة</th><th>عدد الفعاليات</th><th>إجمالي الحجوزات</th><th>عمولة المنصة</th><th>الحالة</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:700;color:#fff;">بنك الجزيرة</td><td>14</td><td style="color:#D4820A;font-weight:700;">18,600 ريال</td><td style="color:#E03050;font-weight:700;">1,860 ريال</td><td><span class="badge b-active">مُحصَّل</span></td></tr>
+        <tr><td style="font-weight:700;color:#fff;">شركة التقنية المتقدمة</td><td>9</td><td style="color:#D4820A;font-weight:700;">12,400 ريال</td><td style="color:#E03050;font-weight:700;">1,240 ريال</td><td><span class="badge b-active">مُحصَّل</span></td></tr>
+        <tr><td style="font-weight:700;color:#fff;">شركة الأفق للاستشارات</td><td>6</td><td style="color:#D4820A;font-weight:700;">8,200 ريال</td><td style="color:#E03050;font-weight:700;">820 ريال</td><td><span class="badge b-pending">معلق</span></td></tr>
+        <tr><td style="font-weight:700;color:#fff;">شركات أخرى</td><td>18</td><td style="color:#D4820A;font-weight:700;">11,100 ريال</td><td style="color:#E03050;font-weight:700;">1,110 ريال</td><td><span class="badge b-pending">معلق</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ NOTIFICATIONS ═══ -->
+<div class="sc" id="notifs">
+  <div class="page-title">الإشعارات</div>
+  <div class="page-sub">5 إشعارات تحتاج تدخلاً</div>
+  <div style="display:flex;flex-direction:column;gap:10px;">
+    <div class="card" style="border-right:4px solid #D4820A;display:flex;gap:14px;align-items:flex-start;">
+      <div style="width:42px;height:42px;border-radius:12px;background:#D4820A20;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🏢</div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:4px;">طلب تسجيل شركة جديدة</div>
+        <div style="font-size:12px;color:#C8D0E0;line-height:1.5;">شركة المستقبل للتقنية · تقنية المعلومات · 200 موظف</div>
+        <div style="font-size:11px;color:#6B7A99;margin-top:4px;">منذ 2 ساعة</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-shrink:0;">
+        <button class="act-btn btn-approve" onclick="this.closest('.card').style.opacity='.4'">قبول</button>
+        <button class="act-btn btn-reject" onclick="this.closest('.card').style.opacity='.4'">رفض</button>
+      </div>
+      <div style="width:8px;height:8px;border-radius:50%;background:#D4820A;flex-shrink:0;margin-top:6px;"></div>
+    </div>
+    <div class="card" style="border-right:4px solid #D4820A;display:flex;gap:14px;align-items:flex-start;">
+      <div style="width:42px;height:42px;border-radius:12px;background:#D4820A20;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🏟️</div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:4px;">طلب انضمام نادٍ جديد</div>
+        <div style="font-size:12px;color:#C8D0E0;line-height:1.5;">نادي الأبطال · الرياض · 6 ملاعب</div>
+        <div style="font-size:11px;color:#6B7A99;margin-top:4px;">منذ 5 ساعات</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-shrink:0;">
+        <button class="act-btn btn-approve" onclick="this.closest('.card').style.opacity='.4'">قبول</button>
+        <button class="act-btn btn-reject" onclick="this.closest('.card').style.opacity='.4'">رفض</button>
+      </div>
+      <div style="width:8px;height:8px;border-radius:50%;background:#D4820A;flex-shrink:0;margin-top:6px;"></div>
+    </div>
+    <div class="card" style="border-right:4px solid #D4820A;display:flex;gap:14px;align-items:flex-start;">
+      <div style="width:42px;height:42px;border-radius:12px;background:#D4820A20;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🏢</div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:4px;">طلب تسجيل شركة جديدة</div>
+        <div style="font-size:12px;color:#C8D0E0;line-height:1.5;">مجموعة الريادة · التجزئة · 450 موظف</div>
+        <div style="font-size:11px;color:#6B7A99;margin-top:4px;">أمس</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-shrink:0;">
+        <button class="act-btn btn-approve" onclick="this.closest('.card').style.opacity='.4'">قبول</button>
+        <button class="act-btn btn-reject" onclick="this.closest('.card').style.opacity='.4'">رفض</button>
+      </div>
+      <div style="width:8px;height:8px;border-radius:50%;background:#D4820A;flex-shrink:0;margin-top:6px;"></div>
+    </div>
+    <div class="card" style="display:flex;gap:14px;align-items:flex-start;opacity:.6;">
+      <div style="width:42px;height:42px;border-radius:12px;background:#232A3E;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">✅</div>
+      <div><div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:4px;">تم تفعيل شركة التقنية المتقدمة</div><div style="font-size:11px;color:#6B7A99;margin-top:4px;">15 مارس 2026</div></div>
+    </div>
+    <div class="card" style="display:flex;gap:14px;align-items:flex-start;opacity:.6;">
+      <div style="width:42px;height:42px;border-radius:12px;background:#232A3E;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">✅</div>
+      <div><div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:4px;">تم تفعيل نادي الرياضة الحديثة</div><div style="font-size:11px;color:#6B7A99;margin-top:4px;">10 مارس 2026</div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- main -->
+
+<!-- Detail Panel Overlay -->
+<div class="detail-overlay" id="overlay" onclick="closePanel(event)">
+  <div class="detail-panel" onclick="event.stopPropagation()">
+    <h3 id="panelTitle">تفاصيل <button class="close-btn" onclick="closePanel()">✕</button></h3>
+    <div id="panelBody"></div>
+    <div class="panel-actions" id="panelActions"></div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+function go(id,el){
+  document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));
+  el.classList.add('on');
+}
+function togSB(){
+  var s=document.getElementById('sb');s.classList.toggle('small');
+  s.querySelector('.tog').textContent=s.classList.contains('small')?'←':'→';
+  document.querySelectorAll('.nl,.nb,.admin-name,.admin-role,.logo .en,.logo .tag').forEach(n=>n.style.display=s.classList.contains('small')?'none':'');
+}
+function filt(btn,f,cls){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  document.querySelectorAll(cls).forEach(r=>r.style.display=(f==='all'||r.dataset.s===f)?'':'none');
+}
+
+var panelData={
+  company:{
+    'شركة المستقبل للتقنية':[['اسم الشركة','شركة المستقبل للتقنية'],['القطاع','تقنية المعلومات'],['عدد الموظفين','200'],['الدومين','future-tech.com'],['المدينة','الرياض'],['مسؤول HR','سلطان الدوسري'],['بريد HR','sultan@future-tech.com'],['جوال HR','0501234567'],['تاريخ الطلب','اليوم 9:30 ص']],
+    'مجموعة الريادة':[['اسم الشركة','مجموعة الريادة'],['القطاع','التجزئة'],['عدد الموظفين','450'],['الدومين','riyadah.sa'],['المدينة','جدة'],['مسؤول HR','منال العصيمي'],['بريد HR','hr@riyadah.sa'],['جوال HR','0557654321'],['تاريخ الطلب','أمس 3:00 م']],
+    'شركة نماء للاستثمار':[['اسم الشركة','شركة نماء للاستثمار'],['القطاع','المالية'],['عدد الموظفين','130'],['الدومين','namaa.com'],['المدينة','الرياض'],['مسؤول HR','فاطمة الزهراني'],['بريد HR','hr@namaa.com'],['جوال HR','0509876543'],['تاريخ الطلب','منذ يومين']],
+    'شركة التقنية المتقدمة':[['اسم الشركة','شركة التقنية المتقدمة'],['القطاع','تقنية المعلومات'],['عدد الموظفين','120'],['الدومين','techco.com'],['المدينة','الرياض'],['مسؤول HR','نورة السعيد'],['بريد HR','hr@techco.com'],['جوال HR','0501111111'],['تاريخ التفعيل','15 مارس 2026'],['الحالة','نشط ✅']],
+    'بنك الجزيرة':[['اسم الشركة','بنك الجزيرة'],['القطاع','البنوك'],['عدد الموظفين','340'],['الدومين','bankaljazira.com'],['المدينة','الرياض'],['مسؤول HR','خالد المطيري'],['بريد HR','hr@bankaljazira.com'],['جوال HR','0502222222'],['تاريخ التفعيل','2 فبراير 2026'],['الحالة','نشط ✅']],
+  },
+  club:{
+    'نادي الأبطال':[['اسم النادي','نادي الأبطال'],['المدينة','الرياض'],['الرياضات','🎾 بادل · تنس'],['عدد الملاعب','6'],['ساعات العمل','6ص – 12م'],['مسؤول النادي','تركي الشمري'],['البريد','info@abtaal.com'],['الجوال','0503333333'],['تاريخ الطلب','اليوم']],
+    'ملاعب النخيل':[['اسم النادي','ملاعب النخيل'],['المدينة','جدة'],['الرياضات','🎾 بادل · ⚽ كرة قدم'],['عدد الملاعب','4'],['ساعات العمل','7ص – 11م'],['مسؤول النادي','أمجد القحطاني'],['البريد','info@nakheel.com'],['الجوال','0504444444'],['تاريخ الطلب','أمس']],
+    'نادي الرياضة الحديثة':[['اسم النادي','نادي الرياضة الحديثة'],['المدينة','الرياض · حي النرجس'],['الرياضات','🎾 بادل · تنس'],['عدد الملاعب','4'],['ساعات العمل','6ص – 12م'],['مسؤول النادي','محمد العتيبي'],['البريد','info@club.com'],['الجوال','0505555555'],['تاريخ التفعيل','10 مارس 2026'],['الحالة','نشط ✅']],
+    'ملاعب الفيصلية':[['اسم النادي','ملاعب الفيصلية'],['المدينة','الرياض · الملز'],['الرياضات','⚽ كرة قدم'],['عدد الملاعب','3'],['ساعات العمل','5ص – 11م'],['مسؤول النادي','سعد الحربي'],['البريد','info@faisaliah.com'],['الجوال','0506666666'],['تاريخ التفعيل','20 فبراير 2026'],['الحالة','نشط ✅']],
+  }
+};
+
+function openPanel(type,el){
+  var data=(panelData[type]||{})[name]||[];
+  var isPending=data.some(r=>r[0]==='تاريخ الطلب');
+  currentPanelType=type; currentPanelName=name; currentPanelData=data; editMode=false;
+
+  document.getElementById('panelTitle').childNodes[0].textContent=(type==='company'?'شركة: ':'نادي: ')+name+' ';
+  renderPanelView(data, isPending);
+  document.getElementById('overlay').classList.add('open');
+}
+
+var currentPanelType='', currentPanelName='', currentPanelData=[], editMode=false;
+
+function renderPanelView(data, isPending){
+  editMode=false;
+  var isPend=isPending!==undefined ? isPending : data.some(r=>r[0]==='تاريخ الطلب');
+  document.getElementById('panelBody').innerHTML=
+    (isPend ? '<div style="display:flex;justify-content:flex-end;margin-bottom:12px;"><button onclick="switchToEdit()" style="background:#5B7EFF20;color:#5B7EFF;border:1px solid #5B7EFF44;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;">✏️ تعديل البيانات</button></div>' : '')
+    + data.map(r=>'<div class="detail-row"><span class="k">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>').join('');
+
+  document.getElementById('panelActions').innerHTML = isPend
+    ? '<button class="pa-approve" onclick="doApprove()">قبول وإرسال رابط التفعيل ✓</button><button class="pa-reject" onclick="doReject()">رفض الطلب</button>'
+    : '<button style="flex:1;padding:11px;border-radius:12px;border:none;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;background:#232A3E;color:#6B7A99;" onclick="closePanel()">إغلاق</button>';
+}
+
+function switchToEdit(){
+  editMode=true;
+  var data=currentPanelData;
+  var readonlyKeys=['تاريخ الطلب','تاريخ التفعيل','الحالة','الرياضات'];
+  var html='<div style="margin-bottom:12px;font-size:12px;color:#5B7EFF;background:#5B7EFF10;border:1px solid #5B7EFF33;border-radius:8px;padding:8px 12px;">✏️ وضع التعديل — عدّل البيانات ثم وافق أو ارفض</div>';
+  data.forEach(function(r,i){
+    var isReadonly=readonlyKeys.includes(r[0]);
+    html+='<div style="margin-bottom:10px;">';
+    html+='<label style="display:block;font-size:11px;color:#6B7A99;font-weight:600;margin-bottom:4px;">'+r[0]+'</label>';
+    if(isReadonly){
+      html+='<div style="padding:9px 12px;background:#0F1117;border:1px solid #232A3E;border-radius:8px;font-size:13px;color:#6B7A99;">'+r[1]+'</div>';
+    } else {
+      html+='<input data-idx="'+i+'" value="'+r[1]+'" style="width:100%;padding:9px 12px;background:#0F1117;border:1px solid #5B7EFF44;border-radius:8px;font-size:13px;color:#E8EAF0;outline:none;font-family:inherit;direction:rtl;" onfocus="this.style.borderColor=\'#5B7EFF\'" onblur="this.style.borderColor=\'#5B7EFF44\'">';
+    }
+    html+='</div>';
+  });
+  document.getElementById('panelBody').innerHTML=html;
+  document.getElementById('panelActions').innerHTML=
+    '<button class="pa-approve" onclick="saveAndApprove()">حفظ التعديلات والموافقة ✓</button>'
+    +'<button style="flex:1;padding:11px;border-radius:12px;border:none;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;background:#E0305020;color:#E03050;border:1px solid #E0305044;" onclick="doReject()">رفض</button>'
+    +'<button style="padding:11px 16px;border-radius:12px;border:none;font-size:13px;cursor:pointer;font-family:inherit;background:#232A3E;color:#6B7A99;" onclick="renderPanelView(currentPanelData)">إلغاء</button>';
+}
+
+function saveAndApprove(){
+  // save edited values back to data
+  document.querySelectorAll('#panelBody input[data-idx]').forEach(function(inp){
+    currentPanelData[parseInt(inp.dataset.idx)][1]=inp.value;
+  });
+  doApprove();
+}
+
+function doApprove(){
+  closePanel();
+  showToast('✅ تمت الموافقة — تم إرسال رابط التفعيل على البريد الإلكتروني','#009E82');
+}
+function doReject(){
+  closePanel();
+  showToast('❌ تم رفض الطلب وإشعار مقدم الطلب','#E03050');
+}
+function showToast(msg,color){
+  var t=document.createElement('div');
+  t.style.cssText='position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:'+color+';color:#fff;padding:12px 24px;border-radius:14px;font-size:14px;font-weight:700;z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,.4);font-family:Tahoma,Arial,sans-serif;';
+  t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(function(){t.style.opacity='0';t.style.transition='opacity .4s';setTimeout(function(){t.remove();},400);},3000);
+}
+function closePanel(e){
+  if(!e||e.target===document.getElementById('overlay'))
+    document.getElementById('overlay').classList.remove('open');
+}
+function approveItem(btn){
+  var row=btn.closest('tr');
+  row.querySelector('.badge').className='badge b-active';
+  row.querySelector('.badge').textContent='● نشط';
+  row.dataset.s='نشط';
+  btn.closest('td').innerHTML='<button class="act-btn btn-view">تفاصيل</button>';
+  showToast('✅ تمت الموافقة — تم إرسال رابط التفعيل','#009E82');
+}
+function rejectItem(btn){
+  var row=btn.closest('tr');
+  row.querySelector('.badge').className='badge b-rejected';
+  row.querySelector('.badge').textContent='❌ مرفوض';
+  row.dataset.s='مرفوض';
+  btn.closest('td').innerHTML='<span style="font-size:12px;color:#E03050;">تم الرفض</span>';
+  showToast('❌ تم رفض الطلب','#E03050');
+}
+</script>
+</body></html>

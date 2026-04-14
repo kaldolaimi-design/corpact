@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كورباكت — الموظف</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Tahoma,Arial,sans-serif;background:#F4F6FA;color:#0F1923;display:flex;justify-content:center;}
+.phone{width:430px;min-height:100vh;background:#F4F6FA;position:relative;}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(244,246,250,.95);backdrop-filter:blur(12px);border-bottom:1px solid #E4E9F2;padding:10px 16px;display:flex;align-items:center;gap:10px;}
+.logo-ar{font-size:15px;font-weight:900;background:linear-gradient(90deg,#009E82,#D4820A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.logo-en{font-size:9px;letter-spacing:2px;color:#7A8BA8;}
+.content{padding:0 16px 100px;}
+.screen{display:none;}
+.screen.on{display:block;}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:430px;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-top:1px solid #E4E9F2;display:flex;z-index:20;}
+.nb{flex:1;padding:10px 0 12px;display:flex;flex-direction:column;align-items:center;gap:3px;background:transparent;border:none;cursor:pointer;font-family:inherit;position:relative;}
+.nb .ico{font-size:20px;}
+.nb .lbl{font-size:9px;color:#7A8BA8;}
+.nb.on .lbl{color:#009E82;font-weight:700;}
+.nb.on::after{content:'';position:absolute;bottom:0;width:20px;height:2px;background:#009E82;border-radius:2px;}
+.nb-special{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#009E82,#00A888);display:flex;align-items:center;justify-content:center;font-size:20px;margin-top:-12px;box-shadow:0 4px 20px rgba(0,198,154,.4);}
+.card{background:#fff;border:1px solid #E4E9F2;border-radius:16px;padding:16px;margin-bottom:12px;}
+.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+.pill{padding:6px 14px;border-radius:20px;border:none;cursor:pointer;font-size:12px;font-family:inherit;}
+.bar-wrap{height:6px;background:#E4E9F2;border-radius:6px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:6px;}
+.notif-dot{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:#E03050;border:2px solid #F4F6FA;}
+.row{display:flex;gap:12px;align-items:center;}
+.avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;}
+</style>
+</head>
+<body>
+<div class="phone">
+<div class="topbar">
+  <a href="login.html" style="background:#fff;border:1px solid #E4E9F2;border-radius:8px;padding:4px 10px;font-size:12px;text-decoration:none;color:#4A5C78;">← خروج</a>
+  <div><div class="logo-ar">كورباكت</div><div class="logo-en">CORPACT</div></div>
+  <div style="margin-right:auto;font-size:10px;color:#7A8BA8;letter-spacing:1px;">EMPLOYEE</div>
+</div>
+<div class="content">
+
+<!-- HOME -->
+<div class="screen on" id="sHome">
+  <div style="padding:16px 0 20px;display:flex;justify-content:space-between;align-items:center;">
+    <div><div style="font-size:13px;color:#7A8BA8;">مرحباً،</div><div style="font-size:20px;font-weight:800;">أحمد العمري 👋</div></div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button onclick="go('sNotif','nb4')" style="width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid #E4E9F2;cursor:pointer;font-size:18px;position:relative;">🔔<div class="notif-dot"></div></button>
+      <button onclick="go('sProfile','nb5')" style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#009E82,#5B3FCC);border:none;cursor:pointer;font-size:18px;color:#fff;font-weight:700;">أ</button>
+    </div>
+  </div>
+  <!-- Communities -->
+  <div style="margin-bottom:20px;">
+    <div style="font-size:15px;font-weight:700;margin-bottom:12px;">مجتمعاتي</div>
+    <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;">
+      <div onclick="go('sCommunity','nb2')" class="card" style="min-width:120px;flex-shrink:0;cursor:pointer;border-color:#009E8233;margin-bottom:0;">
+        <div style="font-size:28px;margin-bottom:6px;">🎾</div><div style="font-size:13px;font-weight:700;">بادل</div><div style="font-size:11px;color:#7A8BA8;margin-top:2px;">24 عضو</div><div style="margin-top:8px;font-size:10px;color:#009E82;font-weight:600;">● عالي</div>
+      </div>
+      <div onclick="go('sCommunity','nb2')" class="card" style="min-width:120px;flex-shrink:0;cursor:pointer;border-color:#D4820A33;margin-bottom:0;">
+        <div style="font-size:28px;margin-bottom:6px;">⚽</div><div style="font-size:13px;font-weight:700;">كرة القدم</div><div style="font-size:11px;color:#7A8BA8;margin-top:2px;">41 عضو</div><div style="margin-top:8px;font-size:10px;color:#D4820A;font-weight:600;">● عالي جداً</div>
+      </div>
+    </div>
+  </div>
+  <!-- Explore Banner -->
+  <div onclick="go('sExplore','nb4')" style="background:linear-gradient(135deg,#009E82,#2563EB);border-radius:18px;padding:18px 20px;margin-bottom:24px;cursor:pointer;display:flex;align-items:center;gap:14px;box-shadow:0 4px 20px rgba(0,158,130,.3);">
+    <div style="font-size:36px;">🔍</div>
+    <div style="flex:1;"><div style="font-size:16px;font-weight:800;color:#fff;margin-bottom:3px;">اكتشف مجتمعات جديدة</div><div style="font-size:12px;color:rgba(255,255,255,.8);">4 مجتمعات متاحة — انضم الآن</div></div>
+    <div style="background:rgba(255,255,255,.2);border-radius:12px;padding:8px 14px;font-size:13px;font-weight:700;color:#fff;">استكشف ←</div>
+  </div>
+  <!-- Upcoming -->
+  <div>
+    <div style="font-size:15px;font-weight:700;margin-bottom:12px;">فعالياتي القادمة</div>
+    <div style="display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;">
+      <button class="pill on-pill" onclick="filterG('all',this)" style="background:#009E82;color:#fff;flex-shrink:0;">الكل</button>
+      <button class="pill" onclick="filterG('بادل',this)" style="background:#E4E9F2;color:#7A8BA8;flex-shrink:0;">🎾 بادل</button>
+      <button class="pill" onclick="filterG('كرة القدم',this)" style="background:#E4E9F2;color:#7A8BA8;flex-shrink:0;">⚽ كرة القدم</button>
+    </div>
+    <div id="gameCards">
+      <div onclick="go('sDetail',null)" class="card" data-c="بادل" style="cursor:pointer;border-right:3px solid #009E82;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><div><div style="font-size:13px;font-weight:700;">نادي الرياضة الحديثة</div><div style="font-size:11px;color:#7A8BA8;">حي النرجس</div></div><span class="badge" style="background:#009E8218;color:#009E82;">● مفتوح</span></div>
+        <div style="display:flex;gap:16px;margin-bottom:12px;"><span style="font-size:12px;color:#4A5C78;">📅 الأحد 6 أبريل</span><span style="font-size:12px;color:#4A5C78;">🕐 7:00 مساءً</span></div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:75%;background:#009E82;"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:#7A8BA8;margin:4px 0 12px;"><span>3 منضم</span><span>من 4</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:11px;color:#009E82;font-weight:600;">✓ مغطى من الشركة</span><span style="background:#009E8218;color:#009E82;border:1px solid #009E8244;border-radius:20px;padding:6px 16px;font-size:12px;font-weight:700;">✓ منضم</span></div>
+      </div>
+      <div onclick="go('sDetail',null)" class="card" data-c="كرة القدم" style="cursor:pointer;border-right:3px solid #D4820A;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><div><div style="font-size:13px;font-weight:700;">ملاعب الفيصلية</div><div style="font-size:11px;color:#7A8BA8;">الملز</div></div><span class="badge" style="background:#009E8218;color:#009E82;">● مفتوح</span></div>
+        <div style="display:flex;gap:16px;margin-bottom:12px;"><span style="font-size:12px;color:#4A5C78;">📅 الثلاثاء 8 أبريل</span><span style="font-size:12px;color:#4A5C78;">🕐 6:00 مساءً</span></div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:80%;background:#D4820A;"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:#7A8BA8;margin:4px 0 12px;"><span>8 منضم</span><span>من 10</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:11px;color:#D4820A;font-weight:600;">20 ر/شخص</span><button onclick="event.stopPropagation();joinGame(this)" style="background:#D4820A;color:#fff;border:none;border-radius:20px;padding:6px 16px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;">انضم</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMMUNITY -->
+<div class="screen" id="sCommunity">
+  <div style="padding:16px 0 20px;">
+    <div style="font-size:13px;color:#7A8BA8;margin-bottom:8px;">المجتمعات</div>
+    <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:12px;">
+      <div onclick="setC(this,'بادل','#009E82','🎾','24','3','400')" class="comm-ico" style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;flex-shrink:0;">
+        <div class="ci-box active-ci" style="width:52px;height:52px;border-radius:16px;background:#009E8233;border:2px solid #009E82;display:flex;align-items:center;justify-content:center;font-size:24px;">🎾</div>
+        <div class="ci-lbl" style="font-size:10px;color:#009E82;font-weight:700;">بادل</div>
+      </div>
+      <div onclick="setC(this,'كرة القدم','#D4820A','⚽','41','5','600')" class="comm-ico" style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;flex-shrink:0;">
+        <div class="ci-box" style="width:52px;height:52px;border-radius:16px;background:#fff;border:2px solid #E4E9F2;display:flex;align-items:center;justify-content:center;font-size:24px;">⚽</div>
+        <div class="ci-lbl" style="font-size:10px;color:#7A8BA8;">كرة القدم</div>
+      </div>
+    </div>
+  </div>
+  <div class="card" id="cInfo" style="border-color:#009E8233;margin-bottom:12px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><div style="font-size:18px;font-weight:800;" id="cName">🎾 مجتمع البادل</div><span class="badge" style="background:#009E8218;color:#009E82;">● عالي</span></div>
+    <div style="display:flex;gap:20px;align-items:center;margin-bottom:14px;">
+      <div style="text-align:center;"><div style="font-size:20px;font-weight:900;color:#009E82;" id="cMem">24</div><div style="font-size:10px;color:#7A8BA8;">عضو</div></div>
+      <div style="text-align:center;"><div style="font-size:20px;font-weight:900;color:#009E82;" id="cEvt">3</div><div style="font-size:10px;color:#7A8BA8;">فعالية نشطة</div></div>
+      <div style="flex:1;"></div>
+      <button onclick="go('sCreate','nb3')" id="cCreateBtn" style="background:#009E82;color:#000;border:none;border-radius:20px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;">+ إنشاء فعالية</button>
+    </div>
+  </div>
+  <div class="card" id="cBudget" style="border-color:#009E8244;margin-bottom:16px;">
+    <div style="font-size:11px;color:#7A8BA8;margin-bottom:6px;font-weight:600;">رصيد المجتمع</div>
+    <div style="font-size:26px;font-weight:900;color:#009E82;" id="cBudgetAmt">400 ريال</div>
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:14px;">
+    <button onclick="ctab(this,'ctE')" id="ctab1" class="pill" style="background:#009E82;color:#fff;">الفعاليات</button>
+    <button onclick="ctab(this,'ctA')" class="pill" style="background:#E4E9F2;color:#7A8BA8;">الإعلانات</button>
+    <button onclick="ctab(this,'ctM')" class="pill" style="background:#E4E9F2;color:#7A8BA8;">الأعضاء</button>
+  </div>
+  <div id="ctE">
+    <div onclick="go('sDetail',null)" class="card" style="cursor:pointer;border-right:3px solid #009E82;">
+      <div style="font-size:13px;font-weight:700;">نادي الرياضة الحديثة</div>
+      <div style="font-size:11px;color:#7A8BA8;margin:4px 0 8px;">الأحد 6 أبريل · 7:00 مساءً</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:75%;background:#009E82;"></div></div>
+      <div style="font-size:10px;color:#7A8BA8;margin-top:4px;">3 من 4</div>
+    </div>
+  </div>
+  <div id="ctA" style="display:none;"><div class="card"><div style="font-size:13px;color:#4A5C78;line-height:1.6;">مبروك للفريق الأول على الفوز في بطولة الشركة! 🏆</div><div style="font-size:10px;color:#7A8BA8;margin-top:6px;">منذ يومين · قائد المجتمع</div></div></div>
+  <div id="ctM" style="display:none;">
+    <div class="card row" style="margin-bottom:8px;"><div class="avatar" style="background:#009E8222;color:#009E82;">أ</div><div style="flex:1;"><div style="font-size:13px;font-weight:600;">أحمد العمري</div><div style="font-size:11px;color:#7A8BA8;">التسويق</div></div><span class="badge" style="background:#009E8218;color:#009E82;">قائد</span></div>
+    <div class="card row"><div class="avatar" style="background:#009E8222;color:#009E82;">س</div><div><div style="font-size:13px;font-weight:600;">سارة الغامدي</div><div style="font-size:11px;color:#7A8BA8;">الموارد البشرية</div></div></div>
+  </div>
+</div>
+
+<!-- EXPLORE -->
+<div class="screen" id="sExplore">
+  <div style="padding:16px 0 20px;"><div style="font-size:11px;color:#7A8BA8;">اكتشف واختر</div><div style="font-size:20px;font-weight:800;">المجتمعات المتاحة</div></div>
+  <div class="card" style="margin-bottom:12px;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;"><div style="width:50px;height:50px;border-radius:14px;background:#5B3FCC18;display:flex;align-items:center;justify-content:center;font-size:26px;">🎾</div><div><div style="font-size:15px;font-weight:700;">التنس</div><div style="font-size:11px;color:#7A8BA8;">لعشاق التنس من كل المستويات</div></div></div>
+    <div style="display:flex;gap:12px;margin-bottom:12px;"><span style="font-size:11px;color:#7A8BA8;">👥 12 عضو</span><span style="font-size:11px;color:#7A8BA8;">📅 1 فعالية</span><span style="font-size:11px;color:#5B3FCC;font-weight:600;">● متوسط</span></div>
+    <button onclick="toggleJoin(this,'#5B3FCC','التنس')" style="width:100%;padding:10px;background:#5B3FCC;color:#fff;border:none;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">انضم لمجتمع التنس</button>
+  </div>
+  <div class="card" style="margin-bottom:12px;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;"><div style="width:50px;height:50px;border-radius:14px;background:#2563EB18;display:flex;align-items:center;justify-content:center;font-size:26px;">♟️</div><div><div style="font-size:15px;font-weight:700;">الشطرنج</div><div style="font-size:11px;color:#7A8BA8;">بطولات شطرنج وتحديات داخلية</div></div></div>
+    <div style="display:flex;gap:12px;margin-bottom:12px;"><span style="font-size:11px;color:#7A8BA8;">👥 8 عضو</span><span style="font-size:11px;color:#7A8BA8;">📅 0 فعاليات</span><span style="font-size:11px;color:#2563EB;font-weight:600;">● منخفض</span></div>
+    <button onclick="toggleJoin(this,'#2563EB','الشطرنج')" style="width:100%;padding:10px;background:#2563EB;color:#fff;border:none;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">انضم لمجتمع الشطرنج</button>
+  </div>
+  <div class="card" style="margin-bottom:12px;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;"><div style="width:50px;height:50px;border-radius:14px;background:#E0305018;display:flex;align-items:center;justify-content:center;font-size:26px;">🎮</div><div><div style="font-size:15px;font-weight:700;">الألعاب الإلكترونية</div><div style="font-size:11px;color:#7A8BA8;">فعاليات gaming ومباريات أونلاين</div></div></div>
+    <div style="display:flex;gap:12px;margin-bottom:12px;"><span style="font-size:11px;color:#7A8BA8;">👥 19 عضو</span><span style="font-size:11px;color:#7A8BA8;">📅 2 فعالية</span><span style="font-size:11px;color:#E03050;font-weight:600;">● عالي</span></div>
+    <button onclick="toggleJoin(this,'#E03050','الألعاب')" style="width:100%;padding:10px;background:#E03050;color:#fff;border:none;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">انضم لمجتمع الألعاب</button>
+  </div>
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;"><div style="width:50px;height:50px;border-radius:14px;background:#0284C718;display:flex;align-items:center;justify-content:center;font-size:26px;">🏃</div><div><div style="font-size:15px;font-weight:700;">الجري</div><div style="font-size:11px;color:#7A8BA8;">تحديات الجري والماراثون الداخلي</div></div></div>
+    <div style="display:flex;gap:12px;margin-bottom:12px;"><span style="font-size:11px;color:#7A8BA8;">👥 15 عضو</span><span style="font-size:11px;color:#7A8BA8;">📅 4 فعاليات</span><span style="font-size:11px;color:#0284C7;font-weight:600;">● متوسط</span></div>
+    <button onclick="toggleJoin(this,'#0284C7','الجري')" style="width:100%;padding:10px;background:#0284C7;color:#fff;border:none;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">انضم لمجتمع الجري</button>
+  </div>
+</div>
+
+<!-- GAME DETAIL -->
+<div class="screen" id="sDetail">
+  <div style="padding:16px 0 20px;"><div style="font-size:11px;color:#7A8BA8;">تفاصيل الفعالية</div><div style="font-size:20px;font-weight:800;">نادي الرياضة الحديثة</div><div style="font-size:13px;color:#7A8BA8;">حي النرجس</div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+    <div class="card" style="margin-bottom:0;"><div style="font-size:20px;margin-bottom:4px;">📅</div><div style="font-size:10px;color:#7A8BA8;">التاريخ</div><div style="font-size:13px;font-weight:700;">الأحد 6 أبريل</div></div>
+    <div class="card" style="margin-bottom:0;"><div style="font-size:20px;margin-bottom:4px;">🕐</div><div style="font-size:10px;color:#7A8BA8;">الوقت</div><div style="font-size:13px;font-weight:700;">7:00 مساءً</div></div>
+    <div class="card" style="margin-bottom:0;"><div style="font-size:20px;margin-bottom:4px;">👥</div><div style="font-size:10px;color:#7A8BA8;">اللاعبون</div><div style="font-size:13px;font-weight:700;">3/4</div></div>
+    <div class="card" style="margin-bottom:0;"><div style="font-size:20px;margin-bottom:4px;">🏘️</div><div style="font-size:10px;color:#7A8BA8;">المجتمع</div><div style="font-size:13px;font-weight:700;">بادل</div></div>
+  </div>
+  <div class="card">
+    <div style="font-size:13px;font-weight:700;margin-bottom:12px;">اللاعبون (3/4)</div>
+    <div class="bar-wrap" style="margin-bottom:12px;"><div class="bar-fill" style="width:75%;background:#009E82;"></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:6px;"><div class="avatar" style="width:32px;height:32px;background:#009E8222;color:#009E82;font-size:14px;">أ</div><span style="font-size:11px;color:#4A5C78;">أحمد</span></div>
+      <div style="display:flex;align-items:center;gap:6px;"><div class="avatar" style="width:32px;height:32px;background:#009E8222;color:#009E82;font-size:14px;">س</div><span style="font-size:11px;color:#4A5C78;">سارة</span></div>
+      <div style="display:flex;align-items:center;gap:6px;"><div class="avatar" style="width:32px;height:32px;background:#009E8222;color:#009E82;font-size:14px;">م</div><span style="font-size:11px;color:#4A5C78;">محمد</span></div>
+      <div style="width:32px;height:32px;border-radius:50%;border:2px dashed #E4E9F2;display:flex;align-items:center;justify-content:center;color:#7A8BA8;font-size:14px;">+</div>
+    </div>
+  </div>
+  <div class="card">
+    <div style="font-size:13px;font-weight:700;margin-bottom:12px;">الدفع</div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-size:12px;color:#7A8BA8;">تكلفة الحجز/شخص</span><span style="font-size:13px;font-weight:700;">60 ريال</span></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-size:12px;color:#7A8BA8;">دعم الشركة</span><span style="font-size:13px;font-weight:700;color:#009E82;">-60 ريال</span></div>
+    <div style="height:1px;background:#E4E9F2;margin:8px 0;"></div>
+    <div style="display:flex;justify-content:space-between;"><span style="font-size:13px;font-weight:700;">تدفع</span><span style="font-size:16px;font-weight:900;color:#009E82;">0 ريال</span></div>
+    <div style="margin-top:10px;background:#009E8218;border:1px solid #009E8233;border-radius:10px;padding:8px 12px;font-size:11px;color:#009E82;text-align:center;">✅ مغطى بالكامل من رصيد شركتك</div>
+  </div>
+  <div style="background:#009E8218;border:1px solid #009E8244;border-radius:16px;padding:16px;text-align:center;font-size:15px;font-weight:700;color:#009E82;">✓ أنت منضم في هذه الفعالية</div>
+</div>
+
+<!-- CREATE -->
+<div class="screen" id="sCreate">
+  <div style="padding:16px 0 20px;"><div style="font-size:11px;color:#7A8BA8;">إنشاء فعالية جديدة</div><div style="font-size:20px;font-weight:800;">اختر التفاصيل</div></div>
+  <div style="display:flex;gap:6px;margin-bottom:24px;">
+    <div id="sb1" style="flex:1;height:4px;border-radius:4px;background:#009E82;"></div>
+    <div id="sb2" style="flex:1;height:4px;border-radius:4px;background:#E4E9F2;"></div>
+    <div id="sb3" style="flex:1;height:4px;border-radius:4px;background:#E4E9F2;"></div>
+  </div>
+  <div id="step1">
+    <div style="font-size:14px;font-weight:700;margin-bottom:12px;">اختر المجتمع</div>
+    <div onclick="pickC('بادل',this)" class="card sel-c" style="display:flex;align-items:center;gap:12px;cursor:pointer;border:2px solid #009E82;margin-bottom:10px;">
+      <div style="font-size:28px;">🎾</div><div style="flex:1;"><div style="font-size:14px;font-weight:700;">بادل</div><div style="font-size:11px;color:#7A8BA8;">24 عضو</div></div><div class="ck" style="color:#009E82;font-weight:700;">✓</div>
+    </div>
+    <div onclick="pickC('كرة القدم',this)" class="card sel-c" style="display:flex;align-items:center;gap:12px;cursor:pointer;border:2px solid #E4E9F2;margin-bottom:24px;">
+      <div style="font-size:28px;">⚽</div><div><div style="font-size:14px;font-weight:700;">كرة القدم</div><div style="font-size:11px;color:#7A8BA8;">41 عضو</div></div>
+    </div>
+    <button onclick="gostep(2)" style="width:100%;padding:16px;background:#009E82;color:#000;border:none;border-radius:16px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;">التالي</button>
+  </div>
+  <div id="step2" style="display:none;">
+    <div style="font-size:14px;font-weight:700;margin-bottom:12px;">النادي والموعد</div>
+    <div style="font-size:12px;color:#7A8BA8;margin-bottom:6px;">اختر النادي</div>
+    <div style="position:relative;margin-bottom:16px;">
+      <select style="width:100%;padding:12px 14px;background:#fff;border:1px solid #E4E9F2;border-radius:12px;font-size:13px;appearance:none;cursor:pointer;outline:none;direction:rtl;font-family:inherit;">
+        <option value="">اختر النادي...</option>
+        <option>نادي الرياضة الحديثة</option>
+        <option>ملاعب الفيصلية</option>
+        <option>نادي النصر الرياضي</option>
+      </select>
+      <div style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#7A8BA8;pointer-events:none;">▼</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+      <div><div style="font-size:12px;color:#7A8BA8;margin-bottom:6px;">التاريخ</div><div onclick="this.textContent='الأحد 6 أبريل'" style="background:#fff;border:1px solid #E4E9F2;border-radius:10px;padding:10px 12px;font-size:13px;cursor:pointer;">اختر التاريخ 📅</div></div>
+      <div><div style="font-size:12px;color:#7A8BA8;margin-bottom:6px;">الوقت</div><div onclick="this.textContent='7:00 مساءً'" style="background:#fff;border:1px solid #E4E9F2;border-radius:10px;padding:10px 12px;font-size:13px;cursor:pointer;">اختر الوقت 🕐</div></div>
+    </div>
+
+    <!-- 1. Duration -->
+    <div style="margin-bottom:16px;">
+      <div style="font-size:12px;color:#7A8BA8;font-weight:600;margin-bottom:8px;">مدة الحجز</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div onclick="pickDur(this,'60',240)" class="dur-opt" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#fff;border:2px solid #009E82;border-radius:12px;cursor:pointer;">
+          <div style="display:flex;align-items:center;gap:8px;"><div class="dur-radio" style="width:18px;height:18px;border-radius:50%;background:#009E82;display:flex;align-items:center;justify-content:center;"><div style="width:8px;height:8px;border-radius:50%;background:#fff;"></div></div><span style="font-size:14px;font-weight:700;">60 دقيقة</span></div>
+          <span style="font-size:13px;font-weight:700;color:#009E82;">240 ريال/ملعب</span>
+        </div>
+        <div onclick="pickDur(this,'90',320)" class="dur-opt" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#fff;border:2px solid #E4E9F2;border-radius:12px;cursor:pointer;">
+          <div style="display:flex;align-items:center;gap:8px;"><div class="dur-radio" style="width:18px;height:18px;border-radius:50%;border:2px solid #E4E9F2;"></div><span style="font-size:14px;font-weight:700;">90 دقيقة</span></div>
+          <span style="font-size:13px;font-weight:700;color:#7A8BA8;">320 ريال/ملعب</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Courts count -->
+    <div style="margin-bottom:16px;">
+      <div style="font-size:12px;color:#7A8BA8;font-weight:600;margin-bottom:8px;">عدد الملاعب</div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button onclick="adjCourts(-1)" style="width:40px;height:40px;border-radius:10px;border:1px solid #E4E9F2;background:#fff;font-size:20px;cursor:pointer;font-family:inherit;">−</button>
+        <input type="number" id="courtsCount" value="1" min="1" oninput="calcPrice()" style="flex:1;text-align:center;padding:10px;background:#fff;border:1px solid #009E82;border-radius:10px;font-size:18px;font-weight:800;outline:none;">
+        <button onclick="adjCourts(1)" style="width:40px;height:40px;border-radius:10px;border:1px solid #E4E9F2;background:#fff;font-size:20px;cursor:pointer;font-family:inherit;">+</button>
+      </div>
+    </div>
+
+    <!-- 3. Players count -->
+    <div style="margin-bottom:16px;">
+      <div style="font-size:12px;color:#7A8BA8;font-weight:600;margin-bottom:8px;">عدد اللاعبين</div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button onclick="adj(-1)" style="width:40px;height:40px;border-radius:10px;border:1px solid #E4E9F2;background:#fff;font-size:20px;cursor:pointer;font-family:inherit;">−</button>
+        <input type="number" id="pc" value="4" min="2" oninput="calcPrice()" style="flex:1;text-align:center;padding:10px;background:#fff;border:1px solid #009E82;border-radius:10px;font-size:18px;font-weight:800;outline:none;">
+        <button onclick="adj(1)" style="width:40px;height:40px;border-radius:10px;border:1px solid #E4E9F2;background:#fff;font-size:20px;cursor:pointer;font-family:inherit;">+</button>
+      </div>
+    </div>
+
+    <!-- Live price summary -->
+    <div id="priceSummary" style="background:#009E8210;border:1px solid #009E8233;border-radius:14px;padding:14px 16px;margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+        <span style="font-size:12px;color:#7A8BA8;">إجمالي الحجز</span>
+        <span style="font-size:13px;font-weight:700;color:#0F1923;" id="totalPrice">240 ريال</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+        <span style="font-size:12px;color:#7A8BA8;">الحساب</span>
+        <span style="font-size:11px;color:#7A8BA8;" id="priceCalc">1 ملعب × 240 ر</span>
+      </div>
+      <div style="height:1px;background:#009E8222;margin:8px 0;"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:12px;color:#7A8BA8;">حصة كل لاعب</span>
+        <span style="font-size:18px;font-weight:900;color:#009E82;" id="perPlayer">60 ريال</span>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;">
+      <button onclick="gostep(1)" style="flex:1;padding:16px;background:#E4E9F2;color:#7A8BA8;border:none;border-radius:16px;font-size:14px;cursor:pointer;font-family:inherit;">رجوع</button>
+      <button onclick="gostep(3)" style="flex:2;padding:16px;background:#009E82;color:#000;border:none;border-radius:16px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;">التالي</button>
+    </div>
+  </div>
+  <div id="step3" style="display:none;">
+    <div style="font-size:14px;font-weight:700;margin-bottom:16px;">مراجعة الفعالية</div>
+    <div class="card" style="border-color:#009E8233;margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #E4E9F2;"><span style="font-size:12px;color:#7A8BA8;">المجتمع</span><span style="font-size:13px;font-weight:700;" id="rC">بادل</span></div>
+      <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #E4E9F2;"><span style="font-size:12px;color:#7A8BA8;">النادي</span><span style="font-size:13px;font-weight:700;">نادي الرياضة الحديثة</span></div>
+      <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #E4E9F2;"><span style="font-size:12px;color:#7A8BA8;">التاريخ</span><span style="font-size:13px;font-weight:700;">الأحد 6 أبريل</span></div>
+      <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #E4E9F2;"><span style="font-size:12px;color:#7A8BA8;">مدة الحجز</span><span style="font-size:13px;font-weight:700;" id="rDurVal">60 دقيقة</span></div>
+      <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #E4E9F2;"><span style="font-size:12px;color:#7A8BA8;">عدد الملاعب</span><span style="font-size:13px;font-weight:700;" id="rCourts">1 ملعب</span></div>
+      <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #E4E9F2;"><span style="font-size:12px;color:#7A8BA8;">عدد اللاعبين</span><span style="font-size:13px;font-weight:700;" id="rN">4</span></div>
+      <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #E4E9F2;"><span style="font-size:12px;color:#7A8BA8;">إجمالي الحجز</span><span style="font-size:13px;font-weight:700;" id="rPrice">240 ريال</span></div>
+      <div style="display:flex;justify-content:space-between;padding:10px 0;"><span style="font-size:12px;color:#7A8BA8;">حصة كل لاعب</span><span style="font-size:15px;font-weight:900;color:#009E82;" id="rPerPlayer">60 ريال</span></div>
+    </div>
+    <div style="background:#009E8218;border:1px solid #009E8233;border-radius:12px;padding:10px 14px;font-size:12px;color:#009E82;margin-bottom:20px;">📢 سيُرسل طلب الحجز للنادي بعد اكتمال عدد اللاعبين</div>
+    <div style="display:flex;gap:10px;">
+      <button onclick="gostep(2)" style="flex:1;padding:16px;background:#E4E9F2;color:#7A8BA8;border:none;border-radius:16px;font-size:14px;cursor:pointer;font-family:inherit;">رجوع</button>
+      <button onclick="go('sHome','nb1')" style="flex:2;padding:16px;background:linear-gradient(135deg,#009E82,#00A888);color:#000;border:none;border-radius:16px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 8px 24px rgba(0,158,130,.3);">نشر الفعالية 🚀</button>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFICATIONS -->
+<div class="screen" id="sNotif">
+  <div style="padding:16px 0 20px;display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:20px;font-weight:800;">الإشعارات</div><div style="font-size:12px;color:#7A8BA8;">3 غير مقروءة</div></div><button style="background:transparent;border:none;font-size:12px;color:#009E82;font-weight:700;cursor:pointer;font-family:inherit;">تحديد الكل</button></div>
+  <div class="card" style="border-color:#009E8244;border-right:3px solid #009E82;display:flex;gap:12px;"><div style="width:40px;height:40px;border-radius:12px;background:#009E8218;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🎾</div><div style="flex:1;"><div style="font-size:13px;font-weight:600;line-height:1.5;">سارة الغامدي انضمت لفعالية البادل يوم الأحد</div><div style="font-size:11px;color:#7A8BA8;margin-top:4px;">منذ 10 دقائق</div></div><div style="width:8px;height:8px;border-radius:50%;background:#009E82;margin-top:6px;flex-shrink:0;"></div></div>
+  <div class="card" style="border-color:#009E8244;border-right:3px solid #009E82;display:flex;gap:12px;"><div style="width:40px;height:40px;border-radius:12px;background:#009E8218;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">✅</div><div style="flex:1;"><div style="font-size:13px;font-weight:600;line-height:1.5;">تم تأكيد حجز ملعب البادل في نادي الرياضة الحديثة</div><div style="font-size:11px;color:#7A8BA8;margin-top:4px;">منذ ساعة</div></div><div style="width:8px;height:8px;border-radius:50%;background:#009E82;margin-top:6px;flex-shrink:0;"></div></div>
+  <div class="card" style="display:flex;gap:12px;"><div style="width:40px;height:40px;border-radius:12px;background:#F4F6FA;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">⚠️</div><div><div style="font-size:13px;color:#0F1923;line-height:1.5;">اعتذر نادي الفيصلية عن الموعد، يُرجى اختيار وقت بديل</div><div style="font-size:11px;color:#7A8BA8;margin-top:4px;">أمس</div></div></div>
+  <div class="card" style="display:flex;gap:12px;"><div style="width:40px;height:40px;border-radius:12px;background:#F4F6FA;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🆕</div><div><div style="font-size:13px;color:#0F1923;line-height:1.5;">فعالية جديدة في مجتمع البادل — الخميس الساعة 8 مساءً</div><div style="font-size:11px;color:#7A8BA8;margin-top:4px;">أمس</div></div></div>
+</div>
+
+<!-- PROFILE -->
+<div class="screen" id="sProfile">
+  <div style="padding:20px 0 24px;text-align:center;">
+    <div style="width:80px;height:80px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(135deg,#009E82,#5B3FCC);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;color:#fff;">أ</div>
+    <div style="font-size:20px;font-weight:800;">أحمد العمري</div>
+    <div style="font-size:13px;color:#7A8BA8;margin-bottom:16px;">قسم التسويق • شركة التقنية المتقدمة</div>
+    <div style="display:flex;background:#fff;border:1px solid #E4E9F2;border-radius:16px;overflow:hidden;">
+      <div style="flex:1;padding:14px 0;text-align:center;border-left:1px solid #E4E9F2;"><div style="font-size:20px;font-weight:900;color:#009E82;">12</div><div style="font-size:10px;color:#7A8BA8;margin-top:2px;">فعالية شاركت</div></div>
+      <div style="flex:1;padding:14px 0;text-align:center;border-left:1px solid #E4E9F2;"><div style="font-size:20px;font-weight:900;color:#009E82;">2</div><div style="font-size:10px;color:#7A8BA8;margin-top:2px;">مجتمعات</div></div>
+      <div style="flex:1;padding:14px 0;text-align:center;"><div style="font-size:20px;font-weight:900;color:#009E82;">3</div><div style="font-size:10px;color:#7A8BA8;margin-top:2px;">فعاليات أنشأت</div></div>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:16px;">
+    <button onclick="ptab(this,'ptE')" class="pill" style="background:#009E82;color:#fff;">فعالياتي</button>
+    <button onclick="ptab(this,'ptC')" class="pill" style="background:#E4E9F2;color:#7A8BA8;">مجتمعاتي</button>
+  </div>
+  <div id="ptE">
+    <div class="card" style="border-right:3px solid #009E82;"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><div><div style="font-size:13px;font-weight:700;">نادي الرياضة الحديثة</div><div style="font-size:11px;color:#7A8BA8;">بادل</div></div><span class="badge" style="background:#D4820A18;color:#D4820A;">انتظار النادي</span></div><div style="display:flex;gap:14px;"><span style="font-size:11px;color:#7A8BA8;">📅 الأحد 6 أبريل</span><span style="font-size:11px;color:#7A8BA8;">👥 3/4</span></div></div>
+    <div class="card" style="border-right:3px solid #D4820A;"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><div><div style="font-size:13px;font-weight:700;">ملاعب الفيصلية</div><div style="font-size:11px;color:#7A8BA8;">كرة القدم</div></div><span class="badge" style="background:#009E8218;color:#009E82;">مؤكدة</span></div><div style="display:flex;gap:14px;"><span style="font-size:11px;color:#7A8BA8;">📅 الثلاثاء 8 أبريل</span><span style="font-size:11px;color:#7A8BA8;">👥 10/10</span></div></div>
+  </div>
+  <div id="ptC" style="display:none;">
+    <div class="card" style="border-color:#009E8233;display:flex;align-items:center;gap:12px;margin-bottom:10px;"><div style="width:46px;height:46px;border-radius:12px;background:#009E8218;display:flex;align-items:center;justify-content:center;font-size:24px;">🎾</div><div style="flex:1;"><div style="font-size:14px;font-weight:700;">بادل</div><div style="font-size:11px;color:#7A8BA8;">24 عضو · 3 فعالية نشطة</div></div><span class="badge" style="background:#009E8218;color:#009E82;">● عالي</span></div>
+    <div class="card" style="border-color:#D4820A33;display:flex;align-items:center;gap:12px;"><div style="width:46px;height:46px;border-radius:12px;background:#D4820A18;display:flex;align-items:center;justify-content:center;font-size:24px;">⚽</div><div style="flex:1;"><div style="font-size:14px;font-weight:700;">كرة القدم</div><div style="font-size:11px;color:#7A8BA8;">41 عضو · 5 فعالية نشطة</div></div><span class="badge" style="background:#D4820A18;color:#D4820A;">● عالي جداً</span></div>
+  </div>
+</div>
+
+</div><!-- end content -->
+
+<!-- Bottom Nav -->
+<div class="bottom-nav">
+  <button id="nb1" class="nb on" onclick="go('sHome',this)"><span class="ico">🏠</span><small class="lbl">الرئيسية</small></button>
+  <button id="nb2" class="nb" onclick="go('sCommunity',this)"><span class="ico">👥</span><small class="lbl">مجتمعاتي</small></button>
+  <button id="nb3" class="nb" onclick="go('sCreate',this)"><div class="nav-special">➕</div><small class="lbl">فعالية</small></button>
+  <button id="nb4" class="nb" onclick="go('sExplore',this)"><span class="ico">🔍</span><small class="lbl">استكشف</small></button>
+  <button id="nb5" class="nb" onclick="go('sProfile',this)"><span class="ico">👤</span><small class="lbl">ملفي</small></button>
+</div>
+</div>
+
+<script>
+var selDur='60', selPrice=240;
+function pickDur(el,dur,price){
+  selDur=dur; selPrice=price;
+  document.querySelectorAll('.dur-opt').forEach(d=>{
+    d.style.borderColor='#E4E9F2'; d.style.background='#fff';
+    var r=d.querySelector('.dur-radio');
+    if(r){r.style.background='transparent';r.style.border='2px solid #E4E9F2';r.innerHTML='';}
+    d.querySelector('span:last-child').style.color='#7A8BA8';
+  });
+  el.style.borderColor='#009E82'; el.style.background='#009E8208';
+  var r=el.querySelector('.dur-radio');
+  if(r){r.style.background='#009E82';r.style.border='none';r.innerHTML='<div style="width:8px;height:8px;border-radius:50%;background:#fff;"></div>';}
+  el.querySelector('span:last-child').style.color='#009E82';
+  calcPrice();
+}
+function adjCourts(d){
+  var el=document.getElementById('courtsCount');
+  el.value=Math.max(1,parseInt(el.value||1)+d);
+  calcPrice();
+}
+function calcPrice(){
+  var courts=parseInt(document.getElementById('courtsCount').value)||1;
+  var players=parseInt(document.getElementById('pc').value)||1;
+  if(players<1) players=1;
+  var total=selPrice*courts;
+  var perPlayer=Math.ceil(total/players);
+  document.getElementById('totalPrice').textContent=total.toLocaleString()+' ريال';
+  document.getElementById('priceCalc').textContent=courts+' ملعب × '+selPrice+' ر';
+  document.getElementById('perPlayer').textContent=perPlayer.toLocaleString()+' ريال';
+}
+function go(id,btn){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  if(btn && typeof btn==='object'){
+    document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  }
+}
+function filterG(c,btn){
+  document.querySelectorAll('.pill').forEach(p=>{p.style.background='#E4E9F2';p.style.color='#7A8BA8';});
+  btn.style.background='#009E82';btn.style.color='#fff';
+  document.querySelectorAll('#gameCards [data-c]').forEach(el=>{
+    el.style.display=(c==='all'||el.dataset.c===c)?'block':'none';
+  });
+}
+function joinGame(btn){btn.textContent='✓ منضم';btn.style.background='#D4820A18';btn.style.color='#D4820A';btn.style.border='1px solid #D4820A44';}
+function setC(el,name,color,icon,mem,evt,budget){
+  document.querySelectorAll('.ci-box').forEach(b=>{b.style.background='#fff';b.style.borderColor='#E4E9F2';});
+  document.querySelectorAll('.ci-lbl').forEach(l=>{l.style.color='#7A8BA8';l.style.fontWeight='400';});
+  var box=el.querySelector('.ci-box');
+  box.style.background=color+'33';box.style.borderColor=color;
+  var lbl=el.querySelector('.ci-lbl');
+  lbl.style.color=color;lbl.style.fontWeight='700';
+  document.getElementById('cInfo').style.borderColor=color+'33';
+  document.getElementById('cBudget').style.borderColor=color+'44';
+  document.getElementById('cName').textContent=icon+' مجتمع '+name;
+  document.getElementById('cMem').textContent=mem;document.getElementById('cMem').style.color=color;
+  document.getElementById('cEvt').textContent=evt;document.getElementById('cEvt').style.color=color;
+  document.getElementById('cBudgetAmt').textContent=budget+' ريال';document.getElementById('cBudgetAmt').style.color=color;
+  document.getElementById('cCreateBtn').style.background=color;
+  document.getElementById('ctab1').style.background=color;
+}
+function ctab(btn,id){
+  document.querySelectorAll('#sCommunity .pill').forEach(b=>{b.style.background='#E4E9F2';b.style.color='#7A8BA8';});
+  btn.style.background='#009E82';btn.style.color='#fff';
+  ['ctE','ctA','ctM'].forEach(i=>document.getElementById(i).style.display='none');
+  document.getElementById(id).style.display='block';
+}
+function toggleJoin(btn,color,name){
+  if(btn.dataset.j==='1'){btn.textContent='انضم لمجتمع '+name;btn.style.background=color;btn.style.color='#fff';btn.dataset.j='0';btn.closest('.card').style.borderRight='';}
+  else{btn.textContent='✓ منضم — اضغط للمغادرة';btn.style.background='#E4E9F2';btn.style.color='#7A8BA8';btn.dataset.j='1';btn.closest('.card').style.borderRight='4px solid '+color;}
+}
+function pickC(name,el){
+  selC=name;
+  document.querySelectorAll('.sel-c').forEach(c=>{c.style.borderColor='#E4E9F2';});
+  el.style.borderColor='#009E82';
+  document.getElementById('rC').textContent=name;
+}
+function gostep(n){
+  ['step1','step2','step3'].forEach((id,i)=>document.getElementById(id).style.display=i+1===n?'block':'none');
+  document.getElementById('sb2').style.background=n>=2?'#009E82':'#E4E9F2';
+  document.getElementById('sb3').style.background=n>=3?'#009E82':'#E4E9F2';
+  if(n===3){
+    var courts=parseInt(document.getElementById('courtsCount').value)||1;
+    var players=parseInt(document.getElementById('pc').value)||1;
+    var total=selPrice*courts;
+    var perPlayer=Math.ceil(total/players);
+    document.getElementById('rDurVal').textContent=selDur+' دقيقة';
+    document.getElementById('rCourts').textContent=courts+(courts===1?' ملعب':' ملاعب');
+    document.getElementById('rN').textContent=players+' لاعبين';
+    document.getElementById('rPrice').textContent=total.toLocaleString()+' ريال';
+    document.getElementById('rPerPlayer').textContent=perPlayer.toLocaleString()+' ريال';
+  }
+}
+function adj(d){var el=document.getElementById('pc');el.value=Math.max(2,parseInt(el.value||2)+d);calcPrice();}
+function ptab(btn,id){
+  document.querySelectorAll('#sProfile .pill').forEach(b=>{b.style.background='#E4E9F2';b.style.color='#7A8BA8';});
+  btn.style.background='#009E82';btn.style.color='#fff';
+  ['ptE','ptC'].forEach(i=>document.getElementById(i).style.display='none');
+  document.getElementById(id).style.display='block';
+}
+</script>
+</body></html>

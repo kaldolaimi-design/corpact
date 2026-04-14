@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كورباكت — HR</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Tahoma,Arial,sans-serif;background:#F0F2F8;color:#0F1923;display:flex;min-height:100vh;}
+.sidebar{width:220px;flex-shrink:0;background:#1A2035;min-height:100vh;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:hidden;transition:width .25s;}
+.sidebar.small{width:60px;}
+.logo{padding:22px 16px 18px;border-bottom:1px solid rgba(255,255,255,.1);}
+.logo .ar{font-size:17px;font-weight:900;background:linear-gradient(90deg,#00D4AA,#F5A623);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.logo .en{font-size:9px;color:rgba(255,255,255,.3);letter-spacing:2px;}
+.co-info{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1);}
+.co-info .lbl{font-size:10px;color:rgba(255,255,255,.3);margin-bottom:2px;}
+.co-info .nm{font-weight:700;color:#fff;font-size:12px;}
+.co-info .sb{font-size:10px;color:rgba(255,255,255,.4);}
+nav{flex:1;padding:12px 8px;}
+.ni{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;margin:2px 0;cursor:pointer;border-right:3px solid transparent;font-size:13px;color:rgba(255,255,255,.6);white-space:nowrap;transition:all .15s;}
+.ni:hover{background:rgba(255,255,255,.05);}
+.ni.on{background:rgba(255,255,255,.08);color:#fff;font-weight:700;border-right-color:#00D4AA;}
+.tog{padding:12px 16px;border-top:1px solid rgba(255,255,255,.1);text-align:left;cursor:pointer;color:rgba(255,255,255,.3);font-size:16px;}
+.main{flex:1;padding:32px 28px;overflow-y:auto;}
+.sc{display:none;}.sc.on{display:block;}
+.sec-title{font-size:15px;font-weight:800;color:#0F1923;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;}
+.stat-row{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;}
+.stat{background:#fff;border:1px solid #E2E8F4;border-radius:16px;padding:18px;flex:1;min-width:130px;}
+.card{background:#fff;border:1px solid #E2E8F4;border-radius:16px;padding:20px;margin-bottom:16px;}
+.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+.bar-w{height:6px;background:#E2E8F4;border-radius:6px;overflow:hidden;}
+.bar-f{height:100%;border-radius:6px;}
+table{width:100%;border-collapse:collapse;}
+th{text-align:right;padding:12px 16px;background:#F0F2F8;font-size:11px;color:#7A8BA8;font-weight:700;}
+td{padding:14px 16px;border-top:1px solid #E2E8F4;font-size:13px;vertical-align:middle;}
+.fbtn{padding:7px 14px;border-radius:20px;border:1px solid #E2E8F4;background:#fff;color:#7A8BA8;font-size:12px;cursor:pointer;font-family:inherit;margin-left:6px;margin-bottom:6px;}
+.fbtn.on{background:#3B5BDB;color:#fff;border-color:#3B5BDB;}
+input,select{font-family:inherit;}
+.ac-btn{background:#EEF2FF;color:#3B5BDB;border:none;border-radius:10px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;}
+</style>
+</head>
+<body>
+<div class="sidebar" id="sb">
+  <div class="logo"><div class="ar">كورباكت</div><div class="en">HR PORTAL</div></div>
+  <div class="co-info"><div class="lbl">الشركة</div><div class="nm">التقنية المتقدمة</div><div class="sb">HR · نورة السعيد</div></div>
+  <nav>
+    <div class="ni on" onclick="hrgo('dash',this)"><span>📊</span><span class="nl">لوحة التحكم</span></div>
+    <div class="ni" onclick="hrgo('comms',this)"><span>🏘️</span><span class="nl">المجتمعات</span></div>
+    <div class="ni" onclick="hrgo('evts',this)"><span>📅</span><span class="nl">الفعاليات</span></div>
+    <div class="ni" onclick="hrgo('wallet',this)"><span>💰</span><span class="nl">المحفظة</span></div>
+    <div class="ni" onclick="hrgo('emps',this)"><span>👥</span><span class="nl">الموظفون</span></div>
+    <div class="ni" onclick="hrgo('reports',this)"><span>📈</span><span class="nl">التقارير</span></div>
+    <div class="ni" onclick="hrgo('notif',this)" style="position:relative;"><span>🔔</span><span class="nl">الإشعارات</span><span class="nl" style="background:#E03050;color:#fff;font-size:10px;padding:1px 7px;border-radius:20px;margin-right:auto;">3</span></div>
+  </nav>
+  <div class="tog" onclick="togSB()">→</div>
+</div>
+<div class="main">
+
+<!-- DASH -->
+<div class="sc on" id="dash">
+  <div style="margin-bottom:24px;"><div style="font-size:22px;font-weight:900;">لوحة التحكم</div><div style="font-size:13px;color:#7A8BA8;">شركة التقنية المتقدمة · أبريل 2026</div></div>
+  <div class="stat-row">
+    <div class="stat" style="border-top:3px solid #3B5BDB;"><div style="font-size:24px;margin-bottom:8px;">👥</div><div style="font-size:26px;font-weight:900;color:#3B5BDB;">71</div><div style="font-size:12px;font-weight:600;">الموظفون النشطون</div><div style="font-size:11px;color:#7A8BA8;">من 120 موظف</div></div>
+    <div class="stat" style="border-top:3px solid #0CA678;"><div style="font-size:24px;margin-bottom:8px;">🏘️</div><div style="font-size:26px;font-weight:900;color:#0CA678;">4</div><div style="font-size:12px;font-weight:600;">المجتمعات النشطة</div></div>
+    <div class="stat" style="border-top:3px solid #D4820A;"><div style="font-size:24px;margin-bottom:8px;">📅</div><div style="font-size:26px;font-weight:900;color:#D4820A;">9</div><div style="font-size:12px;font-weight:600;">الفعاليات هذا الشهر</div><div style="font-size:11px;color:#7A8BA8;">+3 هذا الأسبوع</div></div>
+    <div class="stat" style="border-top:3px solid #E03050;"><div style="font-size:24px;margin-bottom:8px;">💰</div><div style="font-size:26px;font-weight:900;color:#E03050;" id="dBal">800 ر</div><div style="font-size:12px;font-weight:600;">الرصيد المتبقي</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px;">
+    <div class="card" style="margin-bottom:0;">
+      <div class="sec-title">نشاط المجتمعات</div>
+      <div style="margin-bottom:12px;"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:13px;font-weight:700;">🎾 بادل</span><span style="font-size:11px;color:#7A8BA8;">18/24</span></div><div class="bar-w"><div class="bar-f" style="width:75%;background:#0CA678;"></div></div></div>
+      <div style="margin-bottom:12px;"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:13px;font-weight:700;">⚽ كرة القدم</span><span style="font-size:11px;color:#7A8BA8;">35/41</span></div><div class="bar-w"><div class="bar-f" style="width:85%;background:#D4820A;"></div></div></div>
+      <div style="margin-bottom:12px;"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:13px;font-weight:700;">🎾 التنس</span><span style="font-size:11px;color:#7A8BA8;">8/12</span></div><div class="bar-w"><div class="bar-f" style="width:67%;background:#5B3FCC;"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:13px;font-weight:700;">♟️ الشطرنج</span><span style="font-size:11px;color:#7A8BA8;">5/8</span></div><div class="bar-w"><div class="bar-f" style="width:62%;background:#3B5BDB;"></div></div></div>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div class="sec-title">آخر النشاطات</div>
+      <div style="display:flex;gap:10px;margin-bottom:12px;"><div style="width:34px;height:34px;border-radius:10px;background:#0CA67818;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">📅</div><div><div style="font-size:12px;line-height:1.4;">فعالية بادل جديدة في نادي الرياضة الحديثة</div><div style="font-size:10px;color:#7A8BA8;margin-top:3px;">منذ 30 دقيقة</div></div></div>
+      <div style="display:flex;gap:10px;margin-bottom:12px;"><div style="width:34px;height:34px;border-radius:10px;background:#D4820A18;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">👥</div><div><div style="font-size:12px;line-height:1.4;">5 موظفين انضموا لمجتمع كرة القدم</div><div style="font-size:10px;color:#7A8BA8;margin-top:3px;">منذ ساعتين</div></div></div>
+      <div style="display:flex;gap:10px;"><div style="width:34px;height:34px;border-radius:10px;background:#0CA67818;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">💰</div><div><div style="font-size:12px;line-height:1.4;">تم صرف 400 ريال من رصيد مجتمع البادل</div><div style="font-size:10px;color:#7A8BA8;margin-top:3px;">منذ 4 ساعات</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- COMMUNITIES -->
+<div class="sc" id="comms">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;"><div><div style="font-size:22px;font-weight:900;">إدارة المجتمعات</div><div style="font-size:13px;color:#7A8BA8;">4 مجتمعات نشطة</div></div><button style="background:#3B5BDB;color:#fff;border:none;border-radius:12px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">+ إنشاء مجتمع</button></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+    <div class="card" style="border-top:4px solid #0CA678;margin-bottom:0;cursor:pointer;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:14px;"><div style="font-size:32px;">🎾</div><span class="badge" style="background:#0CA67818;color:#0CA678;">3 فعالية</span></div>
+      <div style="font-size:16px;font-weight:800;margin-bottom:6px;">بادل</div>
+      <div style="font-size:12px;color:#7A8BA8;margin-bottom:14px;display:flex;align-items:center;gap:6px;">قائد: أحمد العمري <button onclick="event.stopPropagation();this.textContent=this.textContent.includes('تغيير')?'✓ تم التغيير':'تغيير القائد'" class="ac-btn" style="font-size:10px;padding:2px 8px;">تغيير القائد</button></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;color:#7A8BA8;">18 نشط من 24</span><span style="font-size:12px;color:#0CA678;font-weight:700;">75%</span></div><div class="bar-w"><div class="bar-f" style="width:75%;background:#0CA678;"></div></div>
+    </div>
+    <div class="card" style="border-top:4px solid #D4820A;margin-bottom:0;cursor:pointer;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:14px;"><div style="font-size:32px;">⚽</div><span class="badge" style="background:#D4820A18;color:#D4820A;">5 فعالية</span></div>
+      <div style="font-size:16px;font-weight:800;margin-bottom:6px;">كرة القدم</div>
+      <div style="font-size:12px;color:#7A8BA8;margin-bottom:14px;display:flex;align-items:center;gap:6px;">قائد: فهد الحربي <button onclick="event.stopPropagation();this.textContent=this.textContent.includes('تغيير')?'✓ تم التغيير':'تغيير القائد'" class="ac-btn" style="font-size:10px;padding:2px 8px;">تغيير القائد</button></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;color:#7A8BA8;">35 نشط من 41</span><span style="font-size:12px;color:#D4820A;font-weight:700;">85%</span></div><div class="bar-w"><div class="bar-f" style="width:85%;background:#D4820A;"></div></div>
+    </div>
+    <div class="card" style="border-top:4px solid #5B3FCC;margin-bottom:0;cursor:pointer;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:14px;"><div style="font-size:32px;">🎾</div><span class="badge" style="background:#5B3FCC18;color:#5B3FCC;">1 فعالية</span></div>
+      <div style="font-size:16px;font-weight:800;margin-bottom:6px;">التنس</div>
+      <div style="font-size:12px;color:#7A8BA8;margin-bottom:14px;display:flex;align-items:center;gap:6px;">قائد: سارة الغامدي <button onclick="event.stopPropagation();this.textContent=this.textContent.includes('تغيير')?'✓ تم التغيير':'تغيير القائد'" class="ac-btn" style="font-size:10px;padding:2px 8px;">تغيير القائد</button></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;color:#7A8BA8;">8 نشط من 12</span><span style="font-size:12px;color:#5B3FCC;font-weight:700;">67%</span></div><div class="bar-w"><div class="bar-f" style="width:67%;background:#5B3FCC;"></div></div>
+    </div>
+    <div class="card" style="border-top:4px solid #3B5BDB;margin-bottom:0;cursor:pointer;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:14px;"><div style="font-size:32px;">♟️</div><span class="badge" style="background:#3B5BDB18;color:#3B5BDB;">0 فعالية</span></div>
+      <div style="font-size:16px;font-weight:800;margin-bottom:6px;">الشطرنج</div>
+      <div style="font-size:12px;color:#7A8BA8;margin-bottom:14px;display:flex;align-items:center;gap:6px;">قائد: خالد البقمي <button onclick="event.stopPropagation();this.textContent=this.textContent.includes('تغيير')?'✓ تم التغيير':'تغيير القائد'" class="ac-btn" style="font-size:10px;padding:2px 8px;">تغيير القائد</button></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;color:#7A8BA8;">5 نشط من 8</span><span style="font-size:12px;color:#3B5BDB;font-weight:700;">62%</span></div><div class="bar-w"><div class="bar-f" style="width:62%;background:#3B5BDB;"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- EVENTS -->
+<div class="sc" id="evts">
+  <div style="margin-bottom:24px;"><div style="font-size:22px;font-weight:900;">الفعاليات</div><div style="font-size:13px;color:#7A8BA8;">5 فعاليات — 4 نشطة</div></div>
+  <div style="margin-bottom:16px;">
+    <button class="fbtn on" onclick="hfilt(this,'all')">الكل</button>
+    <button class="fbtn" onclick="hfilt(this,'مفتوحة')">مفتوحة</button>
+    <button class="fbtn" onclick="hfilt(this,'انتظار')">انتظار النادي</button>
+    <button class="fbtn" onclick="hfilt(this,'مؤكدة')">مؤكدة</button>
+    <button class="fbtn" onclick="hfilt(this,'منتهية')">منتهية</button>
+  </div>
+  <div style="background:#fff;border:1px solid #E2E8F4;border-radius:16px;overflow:auto;">
+    <table>
+      <thead><tr><th>المجتمع</th><th>النادي</th><th>التاريخ</th><th>اللاعبون</th><th>المنشئ</th><th>الحالة</th></tr></thead>
+      <tbody>
+        <tr><td><span style="font-weight:600;">🎾 بادل</span></td><td style="color:#4A5C78;">نادي الرياضة الحديثة</td><td><div style="font-size:12px;">الأحد 6 أبريل</div><div style="font-size:11px;color:#7A8BA8;">7:00 مساءً</div></td><td><div style="font-weight:700;">3/4</div><div class="bar-w" style="width:50px;margin-top:4px;"><div class="bar-f" style="width:75%;background:#0CA678;"></div></div></td><td style="font-size:12px;color:#7A8BA8;">أحمد العمري</td><td><span class="badge" style="background:#D4820A18;color:#D4820A;">انتظار النادي</span></td></tr>
+        <tr><td><span style="font-weight:600;">⚽ كرة القدم</span></td><td style="color:#4A5C78;">ملاعب الفيصلية</td><td><div style="font-size:12px;">الثلاثاء 8 أبريل</div><div style="font-size:11px;color:#7A8BA8;">6:00 مساءً</div></td><td><div style="font-weight:700;color:#0CA678;">10/10</div><div class="bar-w" style="width:50px;margin-top:4px;"><div class="bar-f" style="width:100%;background:#D4820A;"></div></div></td><td style="font-size:12px;color:#7A8BA8;">فهد الحربي</td><td><span class="badge" style="background:#0CA67818;color:#0CA678;">مؤكدة</span></td></tr>
+        <tr><td><span style="font-weight:600;">🎾 بادل</span></td><td style="color:#4A5C78;">نادي النصر الرياضي</td><td><div style="font-size:12px;">الخميس 10 أبريل</div><div style="font-size:11px;color:#7A8BA8;">8:00 مساءً</div></td><td><div style="font-weight:700;">2/4</div><div class="bar-w" style="width:50px;margin-top:4px;"><div class="bar-f" style="width:50%;background:#0CA678;"></div></div></td><td style="font-size:12px;color:#7A8BA8;">خالد البقمي</td><td><span class="badge" style="background:#3B5BDB18;color:#3B5BDB;">مفتوحة</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- WALLET -->
+<div class="sc" id="wallet">
+  <div style="margin-bottom:24px;"><div style="font-size:22px;font-weight:900;">المحفظة والدعم</div><div style="font-size:13px;color:#7A8BA8;">إدارة الميزانية وشحن رصيد المجتمعات</div></div>
+  <div style="background:linear-gradient(135deg,#1A2035,#252D45);border-radius:20px;padding:24px 28px;margin-bottom:20px;color:#fff;">
+    <div style="font-size:12px;color:rgba(255,255,255,.5);letter-spacing:1px;margin-bottom:4px;">رصيد المحفظة المتاح</div>
+    <div style="font-size:40px;font-weight:900;" id="wBal">800 <span style="font-size:18px;">ريال</span></div>
+    <div style="margin-top:16px;text-align:left;"><button onclick="tog('cf')" style="background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">+ شحن رصيد</button></div>
+  </div>
+  <div id="cf" style="display:none;background:#fff;border:1px solid #3B5BDB44;border-radius:16px;padding:20px;margin-bottom:16px;">
+    <div style="font-size:14px;font-weight:700;margin-bottom:12px;">شحن رصيد جديد</div>
+    <div style="display:flex;gap:10px;"><input type="number" id="ca" placeholder="المبلغ..." style="flex:1;padding:10px 14px;border-radius:10px;border:1px solid #E2E8F4;font-size:14px;background:#F0F2F8;outline:none;direction:rtl;"><button onclick="doCharge()" style="background:#3B5BDB;color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">شحن</button></div>
+  </div>
+  <div style="background:#fff;border:2px solid #3B5BDB33;border-radius:16px;padding:22px;margin-bottom:16px;">
+    <div style="font-size:15px;font-weight:800;margin-bottom:4px;">شحن رصيد مجتمع</div>
+    <div style="font-size:12px;color:#7A8BA8;margin-bottom:16px;">اختر المجتمع وحدد المبلغ — يُخصم من المحفظة ويُضاف للمجتمع</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;" id="dbs">
+      <div onclick="pickD(this,'بادل','#0CA678')" class="db-btn" style="display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;cursor:pointer;border:2px solid #0CA678;background:#0CA67812;"><span>🎾</span><span style="font-size:13px;font-weight:700;color:#0CA678;">بادل</span></div>
+      <div onclick="pickD(this,'كرة القدم','#D4820A')" class="db-btn" style="display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;cursor:pointer;border:2px solid #E2E8F4;background:#F0F2F8;"><span>⚽</span><span style="font-size:13px;font-weight:700;color:#4A5C78;">كرة القدم</span></div>
+      <div onclick="pickD(this,'التنس','#5B3FCC')" class="db-btn" style="display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;cursor:pointer;border:2px solid #E2E8F4;background:#F0F2F8;"><span>🎾</span><span style="font-size:13px;font-weight:700;color:#4A5C78;">التنس</span></div>
+      <div onclick="pickD(this,'الشطرنج','#3B5BDB')" class="db-btn" style="display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;cursor:pointer;border:2px solid #E2E8F4;background:#F0F2F8;"><span>♟️</span><span style="font-size:13px;font-weight:700;color:#4A5C78;">الشطرنج</span></div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;"><input type="number" id="da" placeholder="المبلغ..." style="flex:1;padding:10px 14px;border-radius:10px;border:1px solid #E2E8F4;font-size:15px;font-weight:700;background:#F0F2F8;outline:none;direction:rtl;"><button onclick="doDist()" style="background:#3B5BDB;color:#fff;border:none;border-radius:10px;padding:11px 26px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;">شحن ←</button></div>
+    <div id="dm" style="display:none;margin-top:10px;"></div>
+  </div>
+</div>
+
+<!-- EMPLOYEES -->
+<div class="sc" id="emps">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:10px;">
+    <div><div style="font-size:22px;font-weight:900;">الموظفون</div><div style="font-size:13px;color:#7A8BA8;">71 نشط من 120</div></div>
+    <div style="display:flex;gap:10px;">
+      <input placeholder="🔍 ابحث..." style="padding:9px 14px;border-radius:10px;border:1px solid #E2E8F4;font-size:13px;background:#fff;outline:none;direction:rtl;width:180px;">
+      <button onclick="tog('inv')" style="background:#3B5BDB;color:#fff;border:none;border-radius:10px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">+ دعوة موظف</button>
+    </div>
+  </div>
+  <div id="inv" style="display:none;background:#fff;border:1px solid #3B5BDB44;border-radius:16px;padding:20px;margin-bottom:16px;">
+    <div style="font-size:14px;font-weight:700;margin-bottom:4px;">دعوة موظف جديد</div>
+    <div style="font-size:12px;color:#7A8BA8;margin-bottom:12px;">سيصله إيميل دعوة للانضمام للمنصة</div>
+    <div style="display:flex;gap:10px;"><input id="ie" placeholder="البريد الإلكتروني..." style="flex:1;padding:10px 14px;border-radius:10px;border:1px solid #E2E8F4;font-size:13px;background:#F0F2F8;outline:none;direction:ltr;"><button onclick="doInv()" style="background:#3B5BDB;color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">إرسال</button></div>
+    <div id="im" style="display:none;margin-top:10px;"></div>
+  </div>
+  <div style="background:#fff;border:1px solid #E2E8F4;border-radius:16px;overflow:auto;">
+    <table>
+      <thead><tr><th>الموظف</th><th>القسم</th><th>المجتمعات</th><th>الفعاليات</th><th>الحالة</th></tr></thead>
+      <tbody>
+        <tr><td><div style="display:flex;align-items:center;gap:10px;"><div style="width:36px;height:36px;border-radius:50%;background:#3B5BDB18;color:#3B5BDB;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;">أ</div><span style="font-size:13px;font-weight:600;">أحمد العمري</span></div></td><td style="color:#7A8BA8;font-size:12px;">التسويق</td><td><span class="badge" style="background:#0CA67818;color:#0CA678;">🎾 بادل</span></td><td style="font-weight:700;">12</td><td><span class="badge" style="background:#0CA67818;color:#0CA678;">نشط</span></td></tr>
+        <tr><td><div style="display:flex;align-items:center;gap:10px;"><div style="width:36px;height:36px;border-radius:50%;background:#3B5BDB18;color:#3B5BDB;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;">س</div><span style="font-size:13px;font-weight:600;">سارة الغامدي</span></div></td><td style="color:#7A8BA8;font-size:12px;">الموارد البشرية</td><td><span class="badge" style="background:#0CA67818;color:#0CA678;margin-left:4px;">🎾 بادل</span><span class="badge" style="background:#5B3FCC18;color:#5B3FCC;">🎾 التنس</span></td><td style="font-weight:700;">8</td><td><span class="badge" style="background:#0CA67818;color:#0CA678;">نشط</span></td></tr>
+        <tr><td><div style="display:flex;align-items:center;gap:10px;"><div style="width:36px;height:36px;border-radius:50%;background:#3B5BDB18;color:#3B5BDB;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;">ف</div><span style="font-size:13px;font-weight:600;">فهد الحربي</span></div></td><td style="color:#7A8BA8;font-size:12px;">المبيعات</td><td><span class="badge" style="background:#D4820A18;color:#D4820A;">⚽ كرة القدم</span></td><td style="font-weight:700;">15</td><td><span class="badge" style="background:#0CA67818;color:#0CA678;">نشط</span></td></tr>
+        <tr><td><div style="display:flex;align-items:center;gap:10px;"><div style="width:36px;height:36px;border-radius:50%;background:#3B5BDB18;color:#3B5BDB;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;">ن</div><span style="font-size:13px;font-weight:600;">نورة السعيد</span></div></td><td style="color:#7A8BA8;font-size:12px;">المالية</td><td style="color:#7A8BA8;font-size:12px;">—</td><td style="font-weight:700;color:#7A8BA8;">0</td><td><span class="badge" style="background:#E0305018;color:#E03050;">غير نشط</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- REPORTS -->
+<div class="sc" id="reports">
+  <div style="margin-bottom:24px;"><div style="font-size:22px;font-weight:900;">التقارير والإحصائيات</div><div style="font-size:13px;color:#7A8BA8;">ملخص أداء المجتمعات — أبريل 2026</div></div>
+  <div class="stat-row">
+    <div class="stat" style="border-top:3px solid #3B5BDB;"><div style="font-size:24px;margin-bottom:8px;">📊</div><div style="font-size:26px;font-weight:900;color:#3B5BDB;">59%</div><div style="font-size:12px;font-weight:600;">نسبة المشاركة</div><div style="font-size:11px;color:#7A8BA8;">من إجمالي الموظفين</div></div>
+    <div class="stat" style="border-top:3px solid #D4820A;"><div style="font-size:24px;margin-bottom:8px;">🏆</div><div style="font-size:26px;font-weight:900;color:#D4820A;">كرة القدم</div><div style="font-size:12px;font-weight:600;">أكثر نشاطاً</div><div style="font-size:11px;color:#7A8BA8;">41 عضو · 5 فعاليات</div></div>
+    <div class="stat" style="border-top:3px solid #0CA678;"><div style="font-size:24px;margin-bottom:8px;">💸</div><div style="font-size:26px;font-weight:900;color:#0CA678;">84%</div><div style="font-size:12px;font-weight:600;">نسبة صرف الميزانية</div><div style="font-size:11px;color:#7A8BA8;">4,200 من 5,000</div></div>
+  </div>
+  <div class="card">
+    <div class="sec-title">توصيات</div>
+    <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #E2E8F4;"><div style="width:32px;height:32px;border-radius:10px;background:#D4820A18;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">⚠️</div><div style="font-size:12px;color:#3D4F6B;line-height:1.5;padding-top:6px;">مجتمع الشطرنج لم ينظم أي فعالية هذا الشهر</div></div>
+    <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #E2E8F4;"><div style="width:32px;height:32px;border-radius:10px;background:#0CA67818;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">✅</div><div style="font-size:12px;color:#3D4F6B;line-height:1.5;padding-top:6px;">مجتمع كرة القدم الأعلى مشاركة — يستحق دعماً إضافياً</div></div>
+    <div style="display:flex;gap:10px;padding:10px 0;"><div style="width:32px;height:32px;border-radius:10px;background:#3B5BDB18;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">📢</div><div style="font-size:12px;color:#3D4F6B;line-height:1.5;padding-top:6px;">5 موظفين لم ينضموا لأي مجتمع بعد</div></div>
+  </div>
+</div>
+
+<!-- NOTIFICATIONS -->
+<div class="sc" id="notif">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;"><div><div style="font-size:22px;font-weight:900;">الإشعارات</div><div style="font-size:13px;color:#7A8BA8;">3 غير مقروءة</div></div><button style="background:#EEF2FF;color:#3B5BDB;border:none;border-radius:10px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">تحديد الكل</button></div>
+  <div style="display:flex;flex-direction:column;gap:10px;">
+    <div style="background:#fff;border:1px solid #E0305044;border-right:4px solid #E03050;border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:14px;"><div style="width:40px;height:40px;border-radius:12px;background:#E0305018;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🔴</div><div style="flex:1;"><div style="font-size:13px;font-weight:700;line-height:1.5;">رصيد مجتمع البادل على وشك الانتهاء — متبقي 400 ريال</div><div style="font-size:11px;color:#7A8BA8;margin-top:4px;">منذ ساعة</div></div><div style="width:8px;height:8px;border-radius:50%;background:#E03050;flex-shrink:0;"></div></div>
+    <div style="background:#fff;border:1px solid #D4820A44;border-right:4px solid #D4820A;border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:14px;"><div style="width:40px;height:40px;border-radius:12px;background:#D4820A18;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">⚠️</div><div style="flex:1;"><div style="font-size:13px;font-weight:700;line-height:1.5;">مجتمع الشطرنج لم ينظم أي فعالية منذ 30 يوماً</div><div style="font-size:11px;color:#7A8BA8;margin-top:4px;">منذ 3 ساعات</div></div><div style="width:8px;height:8px;border-radius:50%;background:#D4820A;flex-shrink:0;"></div></div>
+    <div style="background:#fff;border:1px solid #E0305044;border-right:4px solid #E03050;border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:14px;"><div style="width:40px;height:40px;border-radius:12px;background:#E0305018;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">⚠️</div><div style="flex:1;"><div style="font-size:13px;font-weight:700;line-height:1.5;">نادي الفيصلية رفض طلب حجز فعالية كرة القدم</div><div style="font-size:11px;color:#7A8BA8;margin-top:4px;">أمس</div></div><div style="width:8px;height:8px;border-radius:50%;background:#E03050;flex-shrink:0;"></div></div>
+    <div style="background:#fff;border:1px solid #E2E8F4;border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:14px;"><div style="width:40px;height:40px;border-radius:12px;background:#F0F2F8;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">✅</div><div><div style="font-size:13px;color:#0F1923;line-height:1.5;">تم تأكيد حجز فعالية كرة القدم يوم الثلاثاء</div><div style="font-size:11px;color:#7A8BA8;margin-top:4px;">منذ يومين</div></div></div>
+  </div>
+</div>
+
+</div><!-- main -->
+<script>
+var wbal=800,dcomm='بادل';
+function hrgo(id,el){
+  document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));
+  el.classList.add('on');
+}
+function togSB(){
+  var s=document.getElementById('sb');
+  s.classList.toggle('small');
+  s.querySelector('.tog').textContent=s.classList.contains('small')?'←':'→';
+  document.querySelectorAll('.nl').forEach(n=>n.style.display=s.classList.contains('small')?'none':'');
+}
+function tog(id){var el=document.getElementById(id);el.style.display=el.style.display==='none'?'block':'none';}
+function hfilt(btn,f){document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+function doCharge(){
+  var v=parseInt(document.getElementById('ca').value);
+  if(!v||v<=0)return;
+  wbal+=v;
+  document.getElementById('wBal').innerHTML=wbal.toLocaleString()+' <span style="font-size:18px;">ريال</span>';
+  document.getElementById('dBal').textContent=wbal+' ر';
+  document.getElementById('ca').value='';
+  document.getElementById('cf').style.display='none';
+}
+function pickD(el,name,color){
+  dcomm=name;
+  document.querySelectorAll('.db-btn').forEach(d=>{d.style.borderColor='#E2E8F4';d.style.background='#F0F2F8';d.querySelector('span:last-child').style.color='#4A5C78';});
+  el.style.borderColor=color;el.style.background=color+'12';el.querySelector('span:last-child').style.color=color;
+}
+function doDist(){
+  var v=parseInt(document.getElementById('da').value);
+  var msg=document.getElementById('dm');
+  msg.style.display='block';
+  if(!v||v<=0){msg.innerHTML='<div style="padding:10px;background:#E0305018;border:1px solid #E0305033;border-radius:10px;font-size:13px;color:#E03050;font-weight:600;">⚠️ أدخل مبلغاً صحيحاً</div>';return;}
+  if(v>wbal){msg.innerHTML='<div style="padding:10px;background:#E0305018;border:1px solid #E0305033;border-radius:10px;font-size:13px;color:#E03050;font-weight:600;">⚠️ الرصيد غير كافٍ — المتاح '+wbal.toLocaleString()+' ريال</div>';return;}
+  wbal-=v;
+  document.getElementById('wBal').innerHTML=wbal.toLocaleString()+' <span style="font-size:18px;">ريال</span>';
+  document.getElementById('dBal').textContent=wbal+' ر';
+  document.getElementById('da').value='';
+  msg.innerHTML='<div style="padding:10px;background:#0CA67818;border:1px solid #0CA67833;border-radius:10px;font-size:13px;color:#0CA678;font-weight:600;">تم شحن '+v.toLocaleString()+' ريال لمجتمع '+dcomm+' ✅</div>';
+  setTimeout(()=>msg.style.display='none',3000);
+}
+function doInv(){
+  var e=document.getElementById('ie').value;
+  var m=document.getElementById('im');
+  if(!e)return;
+  m.style.display='block';
+  m.innerHTML='<div style="padding:8px 14px;background:#0CA67818;border:1px solid #0CA67833;border-radius:10px;font-size:13px;color:#0CA678;font-weight:600;">تم إرسال دعوة إلى '+e+' ✅</div>';
+  document.getElementById('ie').value='';
+  setTimeout(()=>m.style.display='none',3000);
+}
+</script>
+</body></html>

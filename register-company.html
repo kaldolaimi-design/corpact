@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل شركة — كورباكت</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Tahoma,Arial,sans-serif;min-height:100vh;background:linear-gradient(135deg,#0F1535,#1A2550);display:flex;align-items:center;justify-content:center;padding:20px;}
+.wrap{width:100%;max-width:520px;}
+.logo-box{text-align:center;margin-bottom:28px;}
+.logo-ar{font-size:28px;font-weight:900;background:linear-gradient(90deg,#009E82,#D4820A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.logo-en{font-size:10px;letter-spacing:3px;color:rgba(255,255,255,.4);margin-top:2px;}
+.card{background:#fff;border-radius:24px;padding:36px 32px;box-shadow:0 24px 80px rgba(0,0,0,.4);}
+.card-title{font-size:20px;font-weight:900;color:#0F1923;margin-bottom:4px;}
+.card-sub{font-size:13px;color:#7A8BA8;margin-bottom:28px;line-height:1.5;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:12px;color:#4A5C78;font-weight:600;margin-bottom:6px;}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1px solid #E4E9F2;border-radius:12px;font-size:14px;color:#0F1923;background:#F4F6FA;outline:none;font-family:inherit;direction:rtl;transition:border-color .15s;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#3B5BDB;background:#fff;}
+.field input[dir="ltr"]{direction:ltr;}
+.field textarea{resize:vertical;min-height:80px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.section-label{font-size:13px;font-weight:800;color:#0F1923;margin:20px 0 14px;padding-bottom:8px;border-bottom:1px solid #E4E9F2;}
+.submit-btn{width:100%;padding:15px;border:none;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;background:linear-gradient(135deg,#3B5BDB,#5B7EFF);color:#fff;box-shadow:0 6px 20px rgba(59,91,219,.3);transition:transform .15s;margin-bottom:14px;}
+.submit-btn:hover{transform:translateY(-1px);}
+.back-link{text-align:center;font-size:13px;color:#7A8BA8;}
+.back-link a{color:#3B5BDB;font-weight:700;text-decoration:none;}
+.error-msg{background:#E0305018;border:1px solid #E0305033;border-radius:10px;padding:10px 14px;font-size:13px;color:#E03050;font-weight:600;margin-bottom:14px;display:none;}
+.info-box{background:#3B5BDB10;border:1px solid #3B5BDB33;border-radius:12px;padding:14px 16px;margin-bottom:20px;font-size:12px;color:#3B5BDB;line-height:1.7;}
+.info-box strong{display:block;font-size:13px;margin-bottom:4px;}
+
+/* Success */
+.success-screen{display:none;text-align:center;}
+.success-icon{font-size:60px;margin-bottom:16px;}
+.success-title{font-size:22px;font-weight:900;color:#0F1923;margin-bottom:8px;}
+.success-sub{font-size:14px;color:#7A8BA8;line-height:1.6;margin-bottom:28px;}
+.success-steps{background:#F4F6FA;border-radius:14px;padding:16px 20px;text-align:right;margin-bottom:24px;}
+.success-steps .step-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;font-size:13px;color:#4A5C78;}
+.success-steps .step-item:last-child{margin-bottom:0;}
+.step-num{width:22px;height:22px;border-radius:50%;background:#3B5BDB;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo-box">
+    <div class="logo-ar">كورباكت</div>
+    <div class="logo-en">CORPACT</div>
+  </div>
+  <div class="card">
+
+    <!-- Registration Form -->
+    <div id="formScreen">
+      <div class="card-title">تسجيل شركة جديدة</div>
+      <div class="card-sub">سيتم مراجعة طلبك من فريق كورباكت والتواصل معك خلال 48 ساعة</div>
+
+      <div class="info-box">
+        <strong>📋 ماذا يحدث بعد التسجيل؟</strong>
+        سيستلم فريقنا طلبك، يراجع بيانات الشركة، ويتواصل مع مسؤول HR لتفعيل الحساب وشرح آلية الاستخدام.
+      </div>
+
+      <div class="error-msg" id="errMsg"></div>
+
+      <div class="section-label">بيانات مقدم الطلب</div>
+
+      <div class="field">
+        <label>اسمك الكامل</label>
+        <input type="text" id="reqName" placeholder="محمد العمري">
+      </div>
+
+      <div class="field">
+        <label>بريدك الإلكتروني</label>
+        <input type="email" id="reqEmail" placeholder="your@email.com" dir="ltr">
+      </div>
+
+      <div class="field">
+        <label>رقم جوالك</label>
+        <input type="tel" id="reqPhone" placeholder="05xxxxxxxx" dir="ltr">
+      </div>
+
+      <div class="section-label">بيانات الشركة</div>
+
+      <div class="field">
+        <label>اسم الشركة</label>
+        <input type="text" id="coName" placeholder="شركة التقنية المتقدمة">
+      </div>
+
+      <div class="frow">
+        <div class="field">
+          <label>القطاع</label>
+          <select id="sector">
+            <option value="">اختر القطاع</option>
+            <option>تقنية المعلومات</option>
+            <option>البنوك والخدمات المالية</option>
+            <option>الاتصالات</option>
+            <option>التعليم</option>
+            <option>الرعاية الصحية</option>
+            <option>العقارات</option>
+            <option>الطاقة والبترول</option>
+            <option>التجزئة والتجارة</option>
+            <option>الحكومي</option>
+            <option>أخرى</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>عدد الموظفين</label>
+          <select id="empCount">
+            <option value="">اختر</option>
+            <option>أقل من 50</option>
+            <option>50 – 100</option>
+            <option>101 – 500</option>
+            <option>501 – 1000</option>
+            <option>أكثر من 1000</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>دومين الإيميل الرسمي للشركة</label>
+        <input type="text" id="coDomain" placeholder="company.com" dir="ltr">
+        <div style="font-size:11px;color:#7A8BA8;margin-top:5px;line-height:1.5;">هذا هو الجزء الذي يأتي بعد <strong style="color:#3B5BDB;">@</strong> في إيميل موظفيك — مثال: لو إيميل موظفك <span style="color:#3B5BDB;font-weight:700;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2d4c454048496d59484e454e42034e4240">[email&#160;protected]</a></span> فالدومين هو <span style="color:#3B5BDB;font-weight:700;">techco.com</span></div>
+      </div>
+
+      <div class="field">
+        <label>المدينة</label>
+        <select id="city">
+          <option value="">اختر المدينة</option>
+          <option>الرياض</option>
+          <option>جدة</option>
+          <option>الدمام</option>
+          <option>مكة المكرمة</option>
+          <option>المدينة المنورة</option>
+          <option>أخرى</option>
+        </select>
+      </div>
+
+      <div class="section-label">بيانات مسؤول HR</div>
+
+      <div class="frow">
+        <div class="field">
+          <label>الاسم الكامل</label>
+          <input type="text" id="hrName" placeholder="نورة السعيد">
+        </div>
+        <div class="field">
+          <label>المسمى الوظيفي</label>
+          <input type="text" id="hrTitle" placeholder="مدير الموارد البشرية">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>البريد الإلكتروني للعمل</label>
+        <input type="email" id="hrEmail" placeholder="hr@techco.com" dir="ltr">
+      </div>
+
+      <div class="field">
+        <label>رقم الجوال</label>
+        <input type="tel" id="hrPhone" placeholder="05xxxxxxxx" dir="ltr">
+      </div>
+
+      <div class="field">
+        <label>ملاحظات إضافية (اختياري)</label>
+        <textarea id="notes" placeholder="أي تفاصيل إضافية تودّ مشاركتها..."></textarea>
+      </div>
+
+      <button class="submit-btn" onclick="submitForm()">إرسال طلب التسجيل ←</button>
+      <div class="back-link">لديك حساب بالفعل؟ <a href="login.html">سجّل دخولك</a></div>
+    </div>
+
+    <!-- Success Screen -->
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">📬</div>
+      <div class="success-title">تم إرسال طلبك!</div>
+      <div class="success-sub">استلمنا طلب تسجيل <strong id="submittedName"></strong> وسيتواصل معك فريقنا على <strong id="submittedEmail"></strong> خلال 48 ساعة.</div>
+      <div class="success-steps">
+        <div class="step-item"><div class="step-num">1</div><span>يراجع فريق كورباكت بيانات شركتك</span></div>
+        <div class="step-item"><div class="step-num">2</div><span>يتواصل معك لشرح آلية الاشتراك والتسعير</span></div>
+        <div class="step-item"><div class="step-num">3</div><span>بعد الاعتماد، يصلك رابط تفعيل حساب HR</span></div>
+        <div class="step-item"><div class="step-num">4</div><span>تبدأ تفعيل مجتمعات موظفيك فوراً</span></div>
+      </div>
+      <a href="login.html" style="display:block;text-align:center;font-size:13px;color:#3B5BDB;font-weight:700;text-decoration:none;">← العودة للصفحة الرئيسية</a>
+    </div>
+
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+function submitForm() {
+  var fields = ['reqName','reqEmail','reqPhone','coName','sector','empCount','coDomain','city','hrName','hrTitle','hrEmail','hrPhone'];
+  var labels = ['اسمك الكامل','بريدك الإلكتروني','رقم جوالك','اسم الشركة','القطاع','عدد الموظفين','الدومين','المدينة','اسم مسؤول HR','المسمى الوظيفي','البريد الإلكتروني','رقم الجوال'];
+  var err = document.getElementById('errMsg');
+  err.style.display = 'none';
+
+  for(var i=0;i<fields.length;i++) {
+    var val = document.getElementById(fields[i]).value.trim();
+    if (!val) {
+      err.textContent = 'يرجى إدخال: ' + labels[i];
+      err.style.display = 'block';
+      document.getElementById(fields[i]).focus();
+      return;
+    }
+  }
+
+  var email = document.getElementById('hrEmail').value.trim();
+  if (!email.includes('@')) {
+    err.textContent = 'يرجى إدخال بريد إلكتروني صحيح';
+    err.style.display = 'block';
+    return;
+  }
+
+  // Show success
+  document.getElementById('submittedName').textContent = document.getElementById('coName').value.trim()

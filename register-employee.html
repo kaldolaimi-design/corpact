@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل موظف — كورباكت</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Tahoma,Arial,sans-serif;min-height:100vh;background:linear-gradient(135deg,#0A0F1E,#1A2035);display:flex;align-items:center;justify-content:center;padding:20px;}
+.wrap{width:100%;max-width:460px;}
+.logo-box{text-align:center;margin-bottom:28px;}
+.logo-ar{font-size:28px;font-weight:900;background:linear-gradient(90deg,#009E82,#D4820A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.logo-en{font-size:10px;letter-spacing:3px;color:rgba(255,255,255,.4);margin-top:2px;}
+.card{background:#fff;border-radius:24px;padding:36px 32px;box-shadow:0 24px 80px rgba(0,0,0,.4);}
+.card-title{font-size:20px;font-weight:900;color:#0F1923;margin-bottom:4px;}
+.card-sub{font-size:13px;color:#7A8BA8;margin-bottom:28px;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:12px;color:#4A5C78;font-weight:600;margin-bottom:6px;}
+.field input{width:100%;padding:12px 14px;border:1px solid #E4E9F2;border-radius:12px;font-size:14px;color:#0F1923;background:#F4F6FA;outline:none;font-family:inherit;transition:border-color .15s;}
+.field input:focus{border-color:#009E82;background:#fff;}
+.field input[dir="rtl"]{direction:rtl;}
+
+/* Company dropdown with search */
+.company-wrap{position:relative;}
+.company-search{width:100%;padding:12px 14px;border:1px solid #E4E9F2;border-radius:12px;font-size:14px;color:#0F1923;background:#F4F6FA;outline:none;font-family:inherit;direction:rtl;cursor:pointer;transition:border-color .15s;}
+.company-search:focus{border-color:#009E82;background:#fff;}
+.company-search.selected{border-color:#009E82;background:#009E8208;color:#009E82;font-weight:700;}
+.dropdown{position:absolute;top:calc(100% + 6px);right:0;left:0;background:#fff;border:1px solid #E4E9F2;border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.12);z-index:100;max-height:220px;overflow:hidden;display:none;}
+.dropdown.open{display:block;}
+.dd-search-wrap{padding:10px 12px;border-bottom:1px solid #E4E9F2;}
+.dd-search{width:100%;padding:8px 12px;border:1px solid #E4E9F2;border-radius:8px;font-size:13px;outline:none;direction:rtl;font-family:inherit;background:#F4F6FA;}
+.dd-search:focus{border-color:#009E82;background:#fff;}
+.dd-list{max-height:160px;overflow-y:auto;}
+.dd-item{padding:11px 16px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:background .1s;}
+.dd-item:hover{background:#F4F6FA;}
+.dd-item.active{background:#009E8210;color:#009E82;font-weight:700;}
+.dd-item .domain{font-size:10px;color:#7A8BA8;margin-right:auto;}
+.dd-empty{padding:16px;text-align:center;font-size:13px;color:#7A8BA8;}
+
+/* Domain validation */
+.domain-hint{font-size:11px;margin-top:6px;padding:6px 10px;border-radius:8px;display:none;}
+.domain-hint.valid{background:#009E8218;color:#009E82;display:block;}
+.domain-hint.invalid{background:#E0305018;color:#E03050;display:block;}
+
+/* Steps */
+.steps{display:flex;gap:6px;margin-bottom:24px;}
+.step{flex:1;height:4px;border-radius:4px;background:#E4E9F2;}
+.step.done{background:#009E82;}
+
+/* OTP screen */
+.otp-wrap{display:none;}
+.otp-inputs{display:flex;gap:10px;justify-content:center;margin:20px 0;}
+.otp-input{width:48px;height:52px;border:2px solid #E4E9F2;border-radius:12px;font-size:22px;font-weight:800;text-align:center;outline:none;font-family:inherit;transition:border-color .15s;}
+.otp-input:focus{border-color:#009E82;}
+.otp-timer{font-size:12px;color:#7A8BA8;text-align:center;margin-bottom:16px;}
+.otp-timer span{color:#009E82;font-weight:700;}
+.resend-btn{background:transparent;border:none;font-size:13px;color:#7A8BA8;cursor:pointer;font-family:inherit;text-decoration:underline;display:block;margin:0 auto 20px;}
+
+/* Buttons */
+.submit-btn{width:100%;padding:15px;border:none;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;background:linear-gradient(135deg,#009E82,#00C49A);color:#fff;box-shadow:0 6px 20px rgba(0,158,130,.3);transition:transform .15s;margin-bottom:14px;}
+.submit-btn:hover{transform:translateY(-1px);}
+.submit-btn:disabled{opacity:.5;transform:none;cursor:not-allowed;}
+.back-link{text-align:center;font-size:13px;color:#7A8BA8;}
+.back-link a{color:#009E82;font-weight:700;text-decoration:none;}
+.error-msg{background:#E0305018;border:1px solid #E0305033;border-radius:10px;padding:10px 14px;font-size:13px;color:#E03050;font-weight:600;margin-bottom:14px;display:none;}
+.success-icon{font-size:56px;text-align:center;margin-bottom:12px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo-box">
+    <div class="logo-ar">كورباكت</div>
+    <div class="logo-en">CORPACT</div>
+  </div>
+  <div class="card">
+
+    <!-- STEP 1: Registration form -->
+    <div id="step1Screen">
+      <div class="steps">
+        <div class="step done" id="s1"></div>
+        <div class="step" id="s2"></div>
+        <div class="step" id="s3"></div>
+      </div>
+      <div class="card-title">تسجيل حساب موظف</div>
+      <div class="card-sub">أدخل بيانات عملك للانضمام لمجتمع شركتك</div>
+
+      <div class="error-msg" id="err1"></div>
+
+      <div class="field">
+        <label>الاسم الكامل</label>
+        <input type="text" id="fullName" placeholder="أحمد العمري" dir="rtl">
+      </div>
+
+      <div class="field">
+        <label>الشركة</label>
+        <div class="company-wrap">
+          <input type="text" class="company-search" id="companyDisplay" placeholder="ابحث عن شركتك..." readonly onclick="openDD()" id="companyDisplay">
+          <div class="dropdown" id="companyDD">
+            <div class="dd-search-wrap">
+              <input type="text" class="dd-search" id="ddSearch" placeholder="ابحث باسم الشركة..." oninput="filterDD(this.value)">
+            </div>
+            <div class="dd-list" id="ddList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>البريد الإلكتروني للعمل</label>
+        <input type="email" id="workEmail" placeholder="yourname@company.com" oninput="checkDomain(this.value)" dir="ltr">
+        <div class="domain-hint" id="domainHint"></div>
+      </div>
+
+      <div class="field">
+        <label>كلمة المرور</label>
+        <input type="password" id="regPass" placeholder="8 رموز على الأقل">
+      </div>
+
+      <div class="field">
+        <label>تأكيد كلمة المرور</label>
+        <input type="password" id="regPass2" placeholder="أعد كتابة كلمة المرور">
+      </div>
+
+      <button class="submit-btn" onclick="submitStep1()">التالي — إرسال كود التفعيل</button>
+      <div class="back-link">لديك حساب؟ <a href="login.html">سجّل دخولك</a></div>
+    </div>
+
+    <!-- STEP 2: OTP -->
+    <div id="step2Screen" style="display:none;">
+      <div class="steps">
+        <div class="step done"></div>
+        <div class="step done" id="s2b"></div>
+        <div class="step" id="s3b"></div>
+      </div>
+      <div class="card-title">تحقق من بريدك</div>
+      <div class="card-sub" id="otpSubtitle">أرسلنا كود مكوّن من 6 أرقام إلى بريدك</div>
+
+      <div class="error-msg" id="err2"></div>
+
+      <div class="otp-inputs">
+        <input class="otp-input" maxlength="1" oninput="otpNext(this,0)" id="otp0" type="text" inputmode="numeric">
+        <input class="otp-input" maxlength="1" oninput="otpNext(this,1)" id="otp1" type="text" inputmode="numeric">
+        <input class="otp-input" maxlength="1" oninput="otpNext(this,2)" id="otp2" type="text" inputmode="numeric">
+        <input class="otp-input" maxlength="1" oninput="otpNext(this,3)" id="otp3" type="text" inputmode="numeric">
+        <input class="otp-input" maxlength="1" oninput="otpNext(this,4)" id="otp4" type="text" inputmode="numeric">
+        <input class="otp-input" maxlength="1" oninput="otpNext(this,5)" id="otp5" type="text" inputmode="numeric">
+      </div>
+
+      <div class="otp-timer">انتهت الصلاحية خلال <span id="timer">2:00</span></div>
+      <button class="resend-btn" id="resendBtn" onclick="resendOTP()" disabled>إعادة إرسال الكود</button>
+
+      <button class="submit-btn" onclick="verifyOTP()">تحقق وتفعيل الحساب</button>
+      <div class="back-link"><a href="#" onclick="goBack()">← تعديل البريد الإلكتروني</a></div>
+    </div>
+
+    <!-- STEP 3: Success -->
+    <div id="step3Screen" style="display:none;">
+      <div class="steps">
+        <div class="step done"></div>
+        <div class="step done"></div>
+        <div class="step done"></div>
+      </div>
+      <div class="success-icon">🎉</div>
+      <div class="card-title" style="text-align:center;">تم تفعيل حسابك!</div>
+      <div class="card-sub" style="text-align:center;margin-bottom:28px;">مرحباً في مجتمع شركتك على كورباكت</div>
+      <button class="submit-btn" onclick="window.location.href='employee.html'">ابدأ الاستخدام ←</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ── Companies data ──────────────────────────────────────────────
+var companies = [
+  { name:'شركة التقنية المتقدمة', domain:'techco.com', id:1 },
+  { name:'شركة الأفق للاستشارات', domain:'ufuq.com', id:2 },
+  { name:'بنك الجزيرة', domain:'bankaljazira.com', id:3 },
+  { name:'أرامكو السعودية', domain:'aramco.com', id:4 },
+  { name:'stc', domain:'stc.com.sa', id:5 },
+  { name:'مجموعة MBC', domain:'mbc.net', id:6 },
+  { name:'شركة الراجحي للاستثمار', domain:'rajhiinvest.com', id:7 },
+  { name:'إيتون للتوظيف', domain:'eaton.com', id:8 },
+];
+
+var selectedCompany = null;
+
+// ── Dropdown ────────────────────────────────────────────────────
+function renderDD(list) {
+  var el = document.getElementById('ddList');
+  if (!list.length) { el.innerHTML='<div class="dd-empty">لا توجد نتائج</div>'; return; }
+  el.innerHTML = list.map(c =>
+    '<div class="dd-item'+(selectedCompany&&selectedCompany.id===c.id?' active':'')+'" onclick="selectCompany('+c.id+')">'
+    +'<span>'+c.name+'</span>'
+    
+    +'</div>'
+  ).join('');
+}
+function openDD() {
+  document.getElementById('companyDD').classList.add('open');
+  document.getElementById('ddSearch').focus();
+  renderDD(companies);
+  document.addEventListener('click', closeDD);
+}
+function closeDD(e) {
+  if (!e.target.closest('.company-wrap')) {
+    document.getElementById('companyDD').classList.remove('open');
+    document.removeEventListener('click', closeDD);
+  }
+}
+function filterDD(q) {
+  var filtered = companies.filter(c => c.name.includes(q) || c.domain.includes(q));
+  renderDD(filtered);
+}
+function selectCompany(id) {
+  selectedCompany = companies.find(c => c.id === id);
+  var inp = document.getElementById('companyDisplay');
+  inp.value = selectedCompany.name;
+  inp.classList.add('selected');
+  document.getElementById('companyDD').classList.remove('open');
+  // re-check domain if email already entered
+  var email = document.getElementById('workEmail').value;
+  if (email) checkDomain(email);
+}
+
+// ── Domain check ────────────────────────────────────────────────
+function checkDomain(email) {
+  var hint = document.getElementById('domainHint');
+  if (!selectedCompany || !email.includes('@')) { hint.style.display='none'; return; }
+  var emailDomain = email.split('@')[1]||'';
+  if (emailDomain === selectedCompany.domain) {
+    hint.className = 'domain-hint valid';
+    hint.textContent = '✓ البريد مطابق لدومين ' + selectedCompany.name;
+  } else if (emailDomain) {
+    hint.className = 'domain-hint invalid';
+    hint.textContent = '✗ البريد يجب أن يكون @' + selectedCompany.domain;
+  } else {
+    hint.style.display = 'none';
+  }
+}
+
+// ── Step 1 submit ───────────────────────────────────────────────
+function submitStep1() {
+  var name = document.getElementById('fullName').value.trim();
+  var email = document.getElementById('workEmail').value.trim();
+  var pass = document.getElementById('regPass').value;
+  var pass2 = document.getElementById('regPass2').value;
+  var err = document.getElementById('err1');
+  err.style.display = 'none';
+
+  if (!name) { showErr(err, 'يرجى إدخال اسمك الكامل'); return; }
+  if (!selectedCompany) { showErr(err, 'يرجى اختيار شركتك من القائمة'); return; }
+  if (!email.includes('@')) { showErr(err, 'يرجى إدخال بريد إلكتروني صحيح'); return; }
+  var emailDomain = email.split('@')[1]||'';
+  if (emailDomain !== selectedCompany.domain) {
+    showErr(err, 'البريد الإلكتروني يجب أن يكون بدومين ' + selectedCompany.domain);
+    return;
+  }
+  if (!pass) { showErr(err, 'كلمة المرور يجب أن تكون 8 رموز على الأقل'); return; }
+  if (pass.length < 8) { showErr(err, 'كلمة المرور يجب أن تكون 8 رموز على الأقل'); return; }
+  if (pass !== pass2) { showErr(err, 'كلمتا المرور غير متطابقتين'); return; }
+
+  // Move to OTP step
+  document.getElementById('step1Screen').style.display = 'none';
+  document.getElementById('step2Screen').style.display = 'block';
+  document.getElementById('otpSubtitle').textContent = 'أرسلنا كود مكوّن من 6 أرقام إلى ' + email;
+  document.getElementById('otp0').focus();
+  startTimer();
+}
+
+// ── OTP ─────────────────────────────────────────────────────────
+function otpNext(el, idx) {
+  el.value = el.value.replace(/[^0-9]/g,'');
+  if (el.value && idx < 5) document.getElementById('otp'+(idx+1)).focus();
+  // auto verify when all filled
+  var code = '';
+  for(var i=0;i<6;i++) code += document.getElementById('otp'+i).value;
+  if (code.length === 6) verifyOTP();
+}
+
+var timerInterval;
+function startTimer() {
+  var secs = 120;
+  document.getElementById('resendBtn').disabled = true;
+  clearInterval(timerInterval);
+  timerInterval = setInterval(function() {
+    secs--;
+    var m = Math.floor(secs/60);
+    var s = secs%60;
+    document.getElementById('timer').textContent = m+':'+(s<10?'0':'')+s;
+    if (secs <= 0) {
+      clearInterval(timerInterval);
+      document.getElementById('timer').textContent = '0:00';
+      document.getElementById('resendBtn').disabled = false;
+    }
+  }, 1000);
+}
+
+function resendOTP() {
+  for(var i=0;i<6;i++) document.getElementById('otp'+i).value='';
+  document.getElementById('otp0').focus();
+  document.getElementById('err2').style.display='none';
+  startTimer();
+}
+
+function verifyOTP() {
+  var code = '';
+  for(var i=0;i<6;i++) code += document.getElementById('otp'+i).value;
+  if (code.length < 6) {
+    showErr(document.getElementById('err2'), 'يرجى إدخال الكود كاملاً (6 أرقام)');
+    return;
+  }
+  // Demo: accept 123456 or any 6-digit code
+  clearInterval(timerInterval);
+  document.getElementById('step2Screen').style.display = 'none';
+  document.getElementById('step3Screen').style.display = 'block';
+}
+
+function goBack() {
+  clearInterval(timerInterval);
+  document.getElementById('step2Screen').style.display = 'none';
+  document.getElementById('step1Screen').style.display = 'block';
+}
+
+function showErr(el, msg) { el.textContent = msg; el.style.display = 'block'; }
+
+// Close dropdown on outside click
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.company-wrap')) {
+    document.getElementById('companyDD').classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>

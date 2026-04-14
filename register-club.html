@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل نادي — كورباكت</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Tahoma,Arial,sans-serif;min-height:100vh;background:linear-gradient(135deg,#1C1410,#2A1F18);display:flex;align-items:center;justify-content:center;padding:20px;}
+.wrap{width:100%;max-width:520px;}
+.logo-box{text-align:center;margin-bottom:28px;}
+.logo-ar{font-size:28px;font-weight:900;background:linear-gradient(90deg,#F5A623,#C8410A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.logo-en{font-size:10px;letter-spacing:3px;color:rgba(255,255,255,.3);margin-top:2px;}
+.card{background:#fff;border-radius:24px;padding:36px 32px;box-shadow:0 24px 80px rgba(0,0,0,.5);}
+.card-title{font-size:20px;font-weight:900;color:#1C1410;margin-bottom:4px;}
+.card-sub{font-size:13px;color:#7A8BA8;margin-bottom:28px;line-height:1.5;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:12px;color:#4A5C78;font-weight:600;margin-bottom:6px;}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1px solid #EAE4DC;border-radius:12px;font-size:14px;color:#1C1410;background:#F7F4F0;outline:none;font-family:inherit;direction:rtl;transition:border-color .15s;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#C8410A;background:#fff;}
+.field input[dir="ltr"]{direction:ltr;}
+.field textarea{resize:vertical;min-height:80px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.section-label{font-size:13px;font-weight:800;color:#1C1410;margin:20px 0 14px;padding-bottom:8px;border-bottom:1px solid #EAE4DC;}
+
+/* Sports checkboxes */
+.sports-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px;}
+.sport-check{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid #EAE4DC;border-radius:10px;cursor:pointer;transition:all .15s;}
+.sport-check:hover{border-color:#C8410A;background:#C8410A08;}
+.sport-check.checked{border-color:#C8410A;background:#C8410A10;}
+.sport-check input{width:16px;height:16px;accent-color:#C8410A;cursor:pointer;}
+.sport-check label{font-size:13px;cursor:pointer;font-weight:600;}
+
+.submit-btn{width:100%;padding:15px;border:none;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;background:linear-gradient(135deg,#1C1410,#3A2820);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:transform .15s;margin-bottom:14px;}
+.submit-btn:hover{transform:translateY(-1px);}
+.back-link{text-align:center;font-size:13px;color:#7A8BA8;}
+.back-link a{color:#C8410A;font-weight:700;text-decoration:none;}
+.error-msg{background:#E0305018;border:1px solid #E0305033;border-radius:10px;padding:10px 14px;font-size:13px;color:#E03050;font-weight:600;margin-bottom:14px;display:none;}
+.info-box{background:#C8410A10;border:1px solid #C8410A33;border-radius:12px;padding:14px 16px;margin-bottom:20px;font-size:12px;color:#C8410A;line-height:1.7;}
+.info-box strong{display:block;font-size:13px;margin-bottom:4px;}
+
+/* Success */
+.success-screen{display:none;text-align:center;}
+.success-icon{font-size:60px;margin-bottom:16px;}
+.success-steps{background:#F7F4F0;border-radius:14px;padding:16px 20px;text-align:right;margin-bottom:24px;}
+.success-steps .step-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;font-size:13px;color:#4A3828;}
+.success-steps .step-item:last-child{margin-bottom:0;}
+.step-num{width:22px;height:22px;border-radius:50%;background:#C8410A;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo-box">
+    <div class="logo-ar">كورباكت</div>
+    <div class="logo-en">CORPACT</div>
+  </div>
+  <div class="card">
+
+    <!-- Form -->
+    <div id="formScreen">
+      <div class="card-title">تسجيل نادٍ جديد</div>
+      <div class="card-sub">انضم لشبكة كورباكت واستقبل حجوزات من شركات ومجتمعات الموظفين</div>
+
+      <div class="info-box">
+        <strong>🏟️ ماذا تستفيد كنادٍ؟</strong>
+        تصلك حجوزات جماعية منظمة من شركات شريكة، مع تسويات مالية واضحة وسهلة الإدارة.
+      </div>
+
+      <div class="error-msg" id="errMsg"></div>
+
+      <div class="section-label">بيانات النادي</div>
+
+      <div class="field">
+        <label>اسم النادي</label>
+        <input type="text" id="clubName" placeholder="نادي الرياضة الحديثة">
+      </div>
+
+      <div class="frow">
+        <div class="field">
+          <label>المدينة</label>
+          <select id="city">
+            <option value="">اختر المدينة</option>
+            <option>الرياض</option>
+            <option>جدة</option>
+            <option>الدمام</option>
+            <option>مكة المكرمة</option>
+            <option>المدينة المنورة</option>
+            <option>أخرى</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>الحي / المنطقة</label>
+          <input type="text" id="district" placeholder="حي النرجس">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>الرياضات المتاحة في النادي</label>
+        <div class="sports-grid">
+          <div class="sport-check" onclick="toggleSport(this)"><input type="checkbox" value="بادل"><label>🎾 بادل</label></div>
+          <div class="sport-check" onclick="toggleSport(this)"><input type="checkbox" value="تنس"><label>🎾 تنس</label></div>
+          <div class="sport-check" onclick="toggleSport(this)"><input type="checkbox" value="كرة قدم"><label>⚽ كرة قدم</label></div>
+          <div class="sport-check" onclick="toggleSport(this)"><input type="checkbox" value="سلة"><label>🏀 سلة</label></div>
+          <div class="sport-check" onclick="toggleSport(this)"><input type="checkbox" value="طائرة"><label>🏐 طائرة</label></div>
+          <div class="sport-check" onclick="toggleSport(this)"><input type="checkbox" value="أخرى"><label>🏅 أخرى</label></div>
+        </div>
+      </div>
+
+      <div class="frow">
+        <div class="field">
+          <label>عدد الملاعب الإجمالي</label>
+          <input type="number" id="courtsNum" placeholder="4" min="1" dir="ltr">
+        </div>
+        <div class="field">
+          <label>ساعات العمل</label>
+          <input type="text" id="workHours" placeholder="6ص – 12م">
+        </div>
+      </div>
+
+      <div class="section-label">بيانات مسؤول النادي</div>
+
+      <div class="frow">
+        <div class="field">
+          <label>الاسم الكامل</label>
+          <input type="text" id="manName" placeholder="محمد العتيبي">
+        </div>
+        <div class="field">
+          <label>المسمى الوظيفي</label>
+          <input type="text" id="manTitle" placeholder="مدير النادي">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>البريد الإلكتروني</label>
+        <input type="email" id="manEmail" placeholder="info@club.com" dir="ltr">
+      </div>
+
+      <div class="field">
+        <label>رقم الجوال</label>
+        <input type="tel" id="manPhone" placeholder="05xxxxxxxx" dir="ltr">
+      </div>
+
+      <div class="field">
+        <label>ملاحظات إضافية (اختياري)</label>
+        <textarea id="notes" placeholder="مثلاً: عندنا عروض خاصة للحجوزات الجماعية، أو تفاصيل أخرى..."></textarea>
+      </div>
+
+      <button class="submit-btn" onclick="submitForm()">إرسال طلب الانضمام ←</button>
+      <div class="back-link">لديك حساب؟ <a href="login.html">سجّل دخولك</a></div>
+    </div>
+
+    <!-- Success -->
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">🎯</div>
+      <div style="font-size:22px;font-weight:900;color:#1C1410;margin-bottom:8px;">تم إرسال طلبك!</div>
+      <div style="font-size:14px;color:#7A8BA8;line-height:1.6;margin-bottom:24px;">استلمنا طلب انضمام <strong id="submittedClub"></strong> وسيتواصل معك فريقنا على <strong id="submittedEmail"></strong> خلال 48 ساعة.</div>
+      <div class="success-steps">
+        <div class="step-item"><div class="step-num">1</div><span>يراجع فريق كورباكت بيانات ناديك</span></div>
+        <div class="step-item"><div class="step-num">2</div><span>يتواصل معك لشرح آلية العمل</span></div>
+        <div class="step-item"><div class="step-num">3</div><span>يُفعّل حسابك وتبدأ تستقبل الحجوزات</span></div>
+      </div>
+      <a href="login.html" style="display:block;text-align:center;font-size:13px;color:#C8410A;font-weight:700;text-decoration:none;">← العودة للصفحة الرئيسية</a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function toggleSport(el) {
+  var chk = el.querySelector('input');
+  chk.checked = !chk.checked;
+  el.classList.toggle('checked', chk.checked);
+}
+
+function submitForm() {
+  var err = document.getElementById('errMsg');
+  err.style.display = 'none';
+
+  var required = [
+    ['clubName','اسم النادي'],['city','المدينة'],['district','الحي'],
+    ['courtsNum','عدد الملاعب'],['manName','اسم المسؤول'],
+    ['manEmail','البريد الإلكتروني'],['manPhone','رقم الجوال']
+  ];
+  for(var i=0;i<required.length;i++){
+    if(!document.getElementById(required[i][0]).value.trim()){
+      err.textContent='يرجى إدخال: '+required[i][1];
+      err.style.display='block';
+      document.getElementById(required[i][0]).focus();
+      return;
+    }
+  }
+
+  // Check at least one sport
+  var sports = Array.from(document.querySelectorAll('.sport-check input:checked'));
+  if(!sports.length){
+    err.textContent='يرجى اختيار رياضة واحدة على الأقل';
+    err.style.display='block';
+    return;
+  }
+
+  document.getElementById('submittedClub').textContent = document.getElementById('clubName').value.trim();
+  document.getElementById('submittedEmail').textContent = document.getElementById('manEmail').value.trim();
+  document.getElementById('formScreen').style.display='none';
+  document.getElementById('successScreen').style.display='block';
+}
+</script>
+</body>
+</html>

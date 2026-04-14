@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كورباكت — النادي</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Tahoma,Arial,sans-serif;background:#F7F4F0;color:#1C1410;display:flex;min-height:100vh;}
+.sidebar{width:220px;flex-shrink:0;background:#1C1410;min-height:100vh;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:hidden;transition:width .25s;}
+.sidebar.small{width:60px;}
+.logo{padding:22px 16px 18px;border-bottom:1px solid rgba(255,255,255,.1);}
+.logo .ar{font-size:17px;font-weight:900;background:linear-gradient(90deg,#F5A623,#C8410A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.logo .en{font-size:9px;color:rgba(255,255,255,.3);letter-spacing:2px;}
+.co-info{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1);}
+.co-info .lbl{font-size:10px;color:rgba(255,255,255,.3);margin-bottom:2px;}
+.co-info .nm{font-weight:700;color:#fff;font-size:12px;line-height:1.4;}
+.co-info .sb{font-size:10px;color:rgba(255,255,255,.4);}
+nav{flex:1;padding:12px 8px;}
+.ni{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;margin:2px 0;cursor:pointer;border-right:3px solid transparent;font-size:13px;color:rgba(255,255,255,.6);white-space:nowrap;transition:all .15s;}
+.ni:hover{background:rgba(255,255,255,.05);}
+.ni.on{background:rgba(255,255,255,.08);color:#fff;font-weight:700;border-right-color:#C8410A;}
+.tog{padding:12px 16px;border-top:1px solid rgba(255,255,255,.1);text-align:left;cursor:pointer;color:rgba(255,255,255,.3);font-size:16px;}
+.main{flex:1;padding:32px 28px;overflow-y:auto;}
+.sc{display:none;}.sc.on{display:block;}
+.stat-row{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;}
+.stat{background:#fff;border:1px solid #EAE4DC;border-radius:16px;padding:18px;flex:1;min-width:130px;}
+.card{background:#fff;border:1px solid #EAE4DC;border-radius:16px;padding:20px;margin-bottom:16px;}
+.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+table{width:100%;border-collapse:collapse;}
+th{text-align:right;padding:12px 16px;background:#F7F4F0;font-size:11px;color:#8A7868;font-weight:700;}
+td{padding:14px 16px;border-top:1px solid #EAE4DC;font-size:13px;vertical-align:middle;}
+.fbtn{padding:7px 14px;border-radius:20px;border:1px solid #EAE4DC;background:#fff;color:#8A7868;font-size:12px;cursor:pointer;font-family:inherit;margin-left:6px;margin-bottom:6px;}
+.fbtn.on{background:#C8410A;color:#fff;border-color:#C8410A;}
+input,select,textarea{font-family:inherit;}
+.req-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:#F7F4F0;border-radius:10px;padding:14px;margin-bottom:14px;}
+.ri .rl{font-size:10px;color:#8A7868;margin-bottom:3px;}
+.ri .rv{font-size:13px;font-weight:700;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.fg label{display:block;font-size:12px;color:#8A7868;font-weight:600;margin-bottom:5px;}
+.fg input,.fg select,.fg textarea{width:100%;padding:9px 12px;border-radius:10px;border:1px solid #EAE4DC;font-size:13px;color:#1C1410;background:#F7F4F0;outline:none;direction:rtl;}
+.fg textarea{resize:vertical;min-height:70px;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:#B8860A;background:#fff;}
+</style>
+</head>
+<body>
+<div class="sidebar" id="sb">
+  <div class="logo"><div class="ar">كورباكت</div><div class="en">CLUB PORTAL</div></div>
+  <div class="co-info"><div class="lbl">النادي</div><div class="nm">نادي الرياضة الحديثة</div><div class="sb">حي النرجس، الرياض</div></div>
+  <nav>
+    <div class="ni on" onclick="cgo('cdash',this)"><span>📊</span><span class="nl"> الرئيسية</span></div>
+    <div class="ni" onclick="cgo('creqs',this)"><span>📋</span><span class="nl"> طلبات الحجز</span><span class="nl" id="pBadge" style="background:#C8410A;color:#fff;font-size:10px;padding:1px 7px;border-radius:20px;margin-right:auto;">2</span></div>
+    <div class="ni" onclick="cgo('csched',this)"><span>📅</span><span class="nl"> التقويم</span></div>
+    <div class="ni" onclick="cgo('ccourts',this)"><span>🏟️</span><span class="nl"> إدارة الملاعب</span></div>
+    <div class="ni" onclick="cgo('csettle',this)"><span>💰</span><span class="nl"> التسويات</span></div>
+  </nav>
+  <div class="tog" onclick="togSB()">→</div>
+</div>
+<div class="main">
+
+<!-- DASH -->
+<div class="sc on" id="cdash">
+  <div style="background:linear-gradient(135deg,#1C1410,#2A1F18);border-radius:20px;padding:24px 28px;margin-bottom:24px;color:#fff;display:flex;justify-content:space-between;align-items:center;">
+    <div><div style="font-size:11px;color:rgba(255,255,255,.4);letter-spacing:2px;margin-bottom:4px;">CORPACT · CLUB PORTAL</div><div style="font-size:24px;font-weight:900;">نادي الرياضة الحديثة</div><div style="font-size:13px;color:rgba(255,255,255,.5);margin-top:4px;">حي النرجس، الرياض</div></div>
+    <div style="text-align:left;"><div style="font-size:32px;font-weight:900;color:#F5A623;">4.8 ⭐</div><div style="font-size:11px;color:rgba(255,255,255,.4);">142 حجز إجمالي</div></div>
+  </div>
+  <div class="stat-row">
+    <div class="stat" style="border-top:3px solid #C8410A;"><div style="font-size:24px;margin-bottom:8px;">⏳</div><div style="font-size:26px;font-weight:900;color:#C8410A;" id="dPend">2</div><div style="font-size:12px;font-weight:600;">طلبات معلقة</div><div style="font-size:11px;color:#8A7868;">تحتاج ردك الآن</div></div>
+    <div class="stat" style="border-top:3px solid #1A7A4A;"><div style="font-size:24px;margin-bottom:8px;">✅</div><div style="font-size:26px;font-weight:900;color:#1A7A4A;">18</div><div style="font-size:12px;font-weight:600;">حجوزات هذا الشهر</div><div style="font-size:11px;color:#8A7868;">+3 هذا الأسبوع</div></div>
+    <div class="stat" style="border-top:3px solid #B8860A;"><div style="font-size:24px;margin-bottom:8px;">💰</div><div style="font-size:26px;font-weight:900;color:#B8860A;">4,320 ر</div><div style="font-size:12px;font-weight:600;">الإيرادات</div><div style="font-size:11px;color:#8A7868;">هذا الشهر</div></div>
+    <div class="stat" style="border-top:3px solid #1A5FAB;"><div style="font-size:24px;margin-bottom:8px;">🏢</div><div style="font-size:26px;font-weight:900;color:#1A5FAB;">3</div><div style="font-size:12px;font-weight:600;">شركات شريكة</div></div>
+  </div>
+  <div class="card">
+    <div style="font-size:15px;font-weight:800;margin-bottom:14px;display:flex;justify-content:space-between;">
+      طلبات تحتاج ردك
+      <button onclick="cgo('creqs',document.querySelectorAll('.ni')[1])" style="background:#C8410A18;color:#C8410A;border:none;border-radius:10px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;">عرض الكل</button>
+    </div>
+    <div onclick="cgo('creqs',document.querySelectorAll('.ni')[1])" style="background:#F7F4F0;border:1px solid #EAE4DC;border-right:3px solid #C8410A;border-radius:12px;padding:12px 14px;cursor:pointer;margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><div style="font-size:13px;font-weight:700;">شركة التقنية المتقدمة</div><div style="font-size:11px;color:#8A7868;">منذ 20 دقيقة</div></div>
+      <div style="display:flex;gap:14px;"><span style="font-size:11px;color:#8A7868;">🎾 بادل · 2 ملاعب · الأحد 6 أبريل · 7:00 مساءً</span><span style="font-size:12px;font-weight:700;color:#B8860A;">480 ريال</span></div>
+    </div>
+    <div onclick="cgo('creqs',document.querySelectorAll('.ni')[1])" style="background:#F7F4F0;border:1px solid #EAE4DC;border-right:3px solid #C8410A;border-radius:12px;padding:12px 14px;cursor:pointer;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><div style="font-size:13px;font-weight:700;">شركة الأفق للاستشارات</div><div style="font-size:11px;color:#8A7868;">منذ ساعة</div></div>
+      <div style="display:flex;gap:14px;"><span style="font-size:11px;color:#8A7868;">⚽ كرة قدم · 1 ملعب · الاثنين 7 أبريل · 6:00 مساءً</span><span style="font-size:12px;font-weight:700;color:#B8860A;">300 ريال</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- REQUESTS -->
+<div class="sc" id="creqs">
+  <div style="margin-bottom:24px;"><div style="font-size:22px;font-weight:900;">طلبات الحجز</div><div style="font-size:13px;color:#8A7868;" id="rSub">2 طلبات معلقة من أصل 4</div></div>
+  <div style="margin-bottom:20px;">
+    <button class="fbtn on" onclick="cf(this,'all')">الكل</button>
+    <button class="fbtn" onclick="cf(this,'معلق')">معلق</button>
+    <button class="fbtn" onclick="cf(this,'مقبول')">مقبول</button>
+    <button class="fbtn" onclick="cf(this,'مرفوض')">مرفوض</button>
+    <button class="fbtn" onclick="cf(this,'وقت بديل')">وقت بديل</button>
+  </div>
+  <div id="rList">
+
+    <!-- REQ 1 -->
+    <div class="card req" data-s="معلق" style="border-right:4px solid #B8860A;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;">
+        <div><div style="font-size:16px;font-weight:800;margin-bottom:6px;">شركة التقنية المتقدمة</div><div style="display:flex;gap:8px;align-items:center;"><span class="badge" style="background:#009E8218;color:#009E82;">🎾 بادل</span><span style="font-size:11px;color:#8A7868;">منذ 20 دقيقة</span></div></div>
+        <span class="badge r-status" style="background:#B8860A18;color:#B8860A;">⏳ معلق</span>
+      </div>
+      <div class="req-grid">
+        <div class="ri"><div class="rl">📅 التاريخ</div><div class="rv">الأحد 6 أبريل 2026</div></div>
+        <div class="ri"><div class="rl">🕐 الوقت</div><div class="rv">7:00 — 8:00 مساءً</div></div>
+        <div class="ri"><div class="rl">🏟️ عدد الملاعب</div><div class="rv">2 ملاعب</div></div>
+        <div class="ri"><div class="rl">👥 عدد اللاعبين</div><div class="rv">8 لاعبين</div></div>
+        <div class="ri"><div class="rl">💰 إجمالي المبلغ</div><div class="rv" style="color:#1A7A4A;font-size:16px;">480 ريال</div></div>
+        <div class="ri"><div class="rl">📐 الحساب</div><div class="rv" style="color:#8A7868;font-size:11px;">2 ملعب × 240 ر/ساعة</div></div>
+      </div>
+      <div id="af1" style="display:none;background:rgba(26,95,171,.06);border:1px solid rgba(26,95,171,.25);border-radius:12px;padding:16px;margin-bottom:14px;">
+        <div style="font-size:13px;font-weight:700;color:#1A5FAB;margin-bottom:14px;">📤 اقتراح وقت وتفاصيل بديلة</div>
+        <div class="frow">
+          <div class="fg"><label>التاريخ البديل</label><input type="text" id="ad1" placeholder="الاثنين 7 أبريل 2026"></div>
+          <div class="fg"><label>الوقت البديل</label><input type="text" id="at1" placeholder="8:00 — 9:00 مساءً"></div>
+        </div>
+        <div class="frow">
+          <div class="fg"><label>عدد الملاعب المتاحة</label><select id="ac1"><option value="1">1 ملعب</option><option value="2" selected>2 ملاعب</option><option value="3">3 ملاعب</option></select></div>
+          <div class="fg"><label>المبلغ المعدّل (ريال)</label><input type="number" id="ap1" placeholder="480"></div>
+        </div>
+        <div class="fg" style="margin-bottom:12px;"><label>ملاحظات إضافية للشركة</label><textarea id="an1" placeholder="مثال: الملعب 2 فقط متاح، الملعب 1 محجوز مسبقاً..."></textarea></div>
+        <div style="display:flex;gap:10px;">
+          <button onclick="subAlt(1)" style="flex:2;padding:10px;background:#1A5FAB;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">إرسال الوقت البديل ←</button>
+          <button onclick="document.getElementById('af1').style.display='none'" style="flex:1;padding:10px;background:#EAE4DC;color:#8A7868;border:none;border-radius:10px;font-size:13px;cursor:pointer;font-family:inherit;">إلغاء</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;" id="ra1">
+        <button onclick="rejReq(1)" style="flex:1;padding:11px;background:#C8410A18;color:#C8410A;border:1px solid #C8410A33;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">رفض</button>
+        <button onclick="togAlt(1)" style="flex:1;padding:11px;background:#1A5FAB18;color:#1A5FAB;border:1px solid #1A5FAB33;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">وقت بديل</button>
+        <button onclick="accReq(1)" style="flex:2;padding:11px;background:#1A7A4A;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;">قبول الحجز ✓</button>
+      </div>
+      <div id="rs1" style="display:none;"></div>
+    </div>
+
+    <!-- REQ 2 -->
+    <div class="card req" data-s="معلق" style="border-right:4px solid #B8860A;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;">
+        <div><div style="font-size:16px;font-weight:800;margin-bottom:6px;">شركة الأفق للاستشارات</div><div style="display:flex;gap:8px;align-items:center;"><span class="badge" style="background:#D4820A18;color:#D4820A;">⚽ كرة قدم</span><span style="font-size:11px;color:#8A7868;">منذ ساعة</span></div></div>
+        <span class="badge r-status" style="background:#B8860A18;color:#B8860A;">⏳ معلق</span>
+      </div>
+      <div class="req-grid">
+        <div class="ri"><div class="rl">📅 التاريخ</div><div class="rv">الاثنين 7 أبريل 2026</div></div>
+        <div class="ri"><div class="rl">🕐 الوقت</div><div class="rv">6:00 — 7:00 مساءً</div></div>
+        <div class="ri"><div class="rl">🏟️ عدد الملاعب</div><div class="rv">1 ملعب</div></div>
+        <div class="ri"><div class="rl">👥 عدد اللاعبين</div><div class="rv">10 لاعبين</div></div>
+        <div class="ri"><div class="rl">💰 إجمالي المبلغ</div><div class="rv" style="color:#1A7A4A;font-size:16px;">300 ريال</div></div>
+        <div class="ri"><div class="rl">📐 الحساب</div><div class="rv" style="color:#8A7868;font-size:11px;">1 ملعب × 300 ر/ساعة</div></div>
+      </div>
+      <div id="af2" style="display:none;background:rgba(26,95,171,.06);border:1px solid rgba(26,95,171,.25);border-radius:12px;padding:16px;margin-bottom:14px;">
+        <div style="font-size:13px;font-weight:700;color:#1A5FAB;margin-bottom:14px;">📤 اقتراح وقت وتفاصيل بديلة</div>
+        <div class="frow">
+          <div class="fg"><label>التاريخ البديل</label><input type="text" id="ad2" placeholder="الثلاثاء 8 أبريل 2026"></div>
+          <div class="fg"><label>الوقت البديل</label><input type="text" id="at2" placeholder="7:00 — 8:00 مساءً"></div>
+        </div>
+        <div class="frow">
+          <div class="fg"><label>عدد الملاعب المتاحة</label><select id="ac2"><option value="1" selected>1 ملعب</option><option value="2">2 ملاعب</option></select></div>
+          <div class="fg"><label>المبلغ المعدّل (ريال)</label><input type="number" id="ap2" placeholder="300"></div>
+        </div>
+        <div class="fg" style="margin-bottom:12px;"><label>ملاحظات إضافية للشركة</label><textarea id="an2" placeholder="اكتب أي تفاصيل إضافية..."></textarea></div>
+        <div style="display:flex;gap:10px;">
+          <button onclick="subAlt(2)" style="flex:2;padding:10px;background:#1A5FAB;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">إرسال الوقت البديل ←</button>
+          <button onclick="document.getElementById('af2').style.display='none'" style="flex:1;padding:10px;background:#EAE4DC;color:#8A7868;border:none;border-radius:10px;font-size:13px;cursor:pointer;font-family:inherit;">إلغاء</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;" id="ra2">
+        <button onclick="rejReq(2)" style="flex:1;padding:11px;background:#C8410A18;color:#C8410A;border:1px solid #C8410A33;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">رفض</button>
+        <button onclick="togAlt(2)" style="flex:1;padding:11px;background:#1A5FAB18;color:#1A5FAB;border:1px solid #1A5FAB33;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">وقت بديل</button>
+        <button onclick="accReq(2)" style="flex:2;padding:11px;background:#1A7A4A;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;">قبول الحجز ✓</button>
+      </div>
+      <div id="rs2" style="display:none;"></div>
+    </div>
+
+    <!-- REQ 3 accepted example -->
+    <div class="card req" data-s="مقبول" style="border-right:4px solid #1A7A4A;margin-bottom:16px;display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;">
+        <div><div style="font-size:16px;font-weight:800;margin-bottom:6px;">شركة التقنية المتقدمة</div><span class="badge" style="background:#009E8218;color:#009E82;">🎾 بادل</span></div>
+        <span class="badge" style="background:#1A7A4A18;color:#1A7A4A;">✅ مقبول</span>
+      </div>
+      <div class="req-grid">
+        <div class="ri"><div class="rl">📅 التاريخ</div><div class="rv">الثلاثاء 8 أبريل</div></div>
+        <div class="ri"><div class="rl">🕐 الوقت</div><div class="rv">5:00 — 6:00 مساءً</div></div>
+        <div class="ri"><div class="rl">🏟️ الملاعب</div><div class="rv">2 ملاعب</div></div>
+        <div class="ri"><div class="rl">👥 اللاعبون</div><div class="rv">6 لاعبين</div></div>
+        <div class="ri"><div class="rl">💰 المبلغ</div><div class="rv" style="color:#1A7A4A;font-size:16px;">480 ريال</div></div>
+        <div class="ri"><div class="rl">📐 الحساب</div><div class="rv" style="color:#8A7868;font-size:11px;">2 × 240 ر</div></div>
+      </div>
+    </div>
+
+    <!-- REQ 4 rejected example -->
+    <div class="card req" data-s="مرفوض" style="border-right:4px solid #C8410A;margin-bottom:16px;display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;">
+        <div><div style="font-size:16px;font-weight:800;margin-bottom:6px;">بنك الجزيرة</div><span class="badge" style="background:#5B3FCC18;color:#5B3FCC;">🎾 تنس</span></div>
+        <span class="badge" style="background:#C8410A18;color:#C8410A;">❌ مرفوض</span>
+      </div>
+      <div class="req-grid">
+        <div class="ri"><div class="rl">📅 التاريخ</div><div class="rv">الأربعاء 9 أبريل</div></div>
+        <div class="ri"><div class="rl">🕐 الوقت</div><div class="rv">7:00 — 8:00 مساءً</div></div>
+        <div class="ri"><div class="rl">🏟️ الملاعب</div><div class="rv">1 ملعب</div></div>
+        <div class="ri"><div class="rl">👥 اللاعبون</div><div class="rv">4 لاعبين</div></div>
+        <div class="ri"><div class="rl">💰 المبلغ</div><div class="rv" style="color:#C8410A;font-size:16px;">280 ريال</div></div>
+        <div class="ri"><div class="rl">السبب</div><div class="rv" style="font-size:11px;color:#8A7868;">الملعب محجوز</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SCHEDULE -->
+<div class="sc" id="csched">
+  <div style="margin-bottom:24px;"><div style="font-size:22px;font-weight:900;">تقويم الحجوزات</div><div style="font-size:13px;color:#8A7868;">الحجوزات المؤكدة والمعلقة</div></div>
+  <div style="display:flex;gap:8px;margin-bottom:20px;overflow-x:auto;">
+    <button style="padding:8px 18px;border-radius:20px;background:#C8410A;color:#fff;border:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;flex-shrink:0;">اليوم</button>
+    <button style="padding:8px 18px;border-radius:20px;background:#fff;color:#8A7868;border:1px solid #EAE4DC;cursor:pointer;font-family:inherit;font-size:13px;flex-shrink:0;">الأحد</button>
+    <button style="padding:8px 18px;border-radius:20px;background:#fff;color:#8A7868;border:1px solid #EAE4DC;cursor:pointer;font-family:inherit;font-size:13px;flex-shrink:0;">الاثنين</button>
+    <button style="padding:8px 18px;border-radius:20px;background:#fff;color:#8A7868;border:1px solid #EAE4DC;cursor:pointer;font-family:inherit;font-size:13px;flex-shrink:0;">الثلاثاء</button>
+    <button style="padding:8px 18px;border-radius:20px;background:#fff;color:#8A7868;border:1px solid #EAE4DC;cursor:pointer;font-family:inherit;font-size:13px;flex-shrink:0;">الأربعاء</button>
+  </div>
+  <div style="display:flex;gap:12px;margin-bottom:16px;">
+    <div style="display:flex;align-items:center;gap:6px;"><div style="width:12px;height:12px;border-radius:4px;background:#1A7A4A;"></div><span style="font-size:12px;color:#8A7868;">مؤكد</span></div>
+    <div style="display:flex;align-items:center;gap:6px;"><div style="width:12px;height:12px;border-radius:4px;background:#B8860A;"></div><span style="font-size:12px;color:#8A7868;">معلق</span></div>
+  </div>
+  <div style="background:#fff;border:1px solid #EAE4DC;border-radius:16px;overflow:auto;">
+    <table style="min-width:520px;">
+      <thead><tr><th style="background:#F7F4F0;">الوقت</th><th style="background:#F7F4F0;">ملعب بادل 1</th><th style="background:#F7F4F0;">ملعب بادل 2</th><th style="background:#F7F4F0;">ملعب كرة القدم</th><th style="background:#F7F4F0;">ملعب تنس 1</th></tr></thead>
+      <tbody>
+        <tr><td style="font-size:12px;color:#8A7868;font-weight:600;padding:10px 16px;">5:00 م</td>
+          <td style="background:#1A7A4A15;padding:8px;"><div style="background:#1A7A4A;border-radius:6px;padding:6px 10px;"><div style="font-size:11px;font-weight:700;color:#fff;">شركة التقنية</div><div style="font-size:10px;color:rgba(255,255,255,.7);">بادل · مؤكد</div></div></td>
+          <td style="background:#1A7A4A15;padding:8px;"><div style="background:#1A7A4A;border-radius:6px;padding:6px 10px;"><div style="font-size:11px;font-weight:700;color:#fff;">شركة التقنية</div><div style="font-size:10px;color:rgba(255,255,255,.7);">مؤكد</div></div></td>
+          <td></td><td></td>
+        </tr>
+        <tr><td style="font-size:12px;color:#8A7868;font-weight:600;padding:10px 16px;">6:00 م</td><td></td><td></td><td></td>
+          <td style="background:#1A7A4A15;padding:8px;"><div style="background:#1A7A4A;border-radius:6px;padding:6px 10px;"><div style="font-size:11px;font-weight:700;color:#fff;">بنك الجزيرة</div><div style="font-size:10px;color:rgba(255,255,255,.7);">تنس · مؤكد</div></div></td>
+        </tr>
+        <tr><td style="font-size:12px;color:#8A7868;font-weight:600;padding:10px 16px;">7:00 م</td>
+          <td style="background:#B8860A15;padding:8px;"><div style="background:#B8860A;border-radius:6px;padding:6px 10px;"><div style="font-size:11px;font-weight:700;color:#fff;">شركة التقنية</div><div style="font-size:10px;color:rgba(255,255,255,.7);">بادل · معلق</div></div></td>
+          <td style="background:#B8860A15;padding:8px;"><div style="background:#B8860A;border-radius:6px;padding:6px 10px;"><div style="font-size:11px;font-weight:700;color:#fff;">معلق</div></div></td>
+          <td></td><td></td>
+        </tr>
+        <tr><td style="font-size:12px;color:#8A7868;font-weight:600;padding:10px 16px;">8:00 م</td><td></td><td></td>
+          <td style="background:#B8860A15;padding:8px;"><div style="background:#B8860A;border-radius:6px;padding:6px 10px;"><div style="font-size:11px;font-weight:700;color:#fff;">شركة الأفق</div><div style="font-size:10px;color:rgba(255,255,255,.7);">كرة قدم · معلق</div></div></td>
+          <td></td>
+        </tr>
+        <tr><td style="font-size:12px;color:#8A7868;font-weight:600;padding:10px 16px;">9:00 م</td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- COURTS MANAGEMENT -->
+<div class="sc" id="ccourts">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+    <div><div style="font-size:22px;font-weight:900;">إدارة الملاعب</div><div style="font-size:13px;color:#8A7868;">حدد الملاعب وأنواعها وأسعارها</div></div>
+    <button onclick="document.getElementById('newForm').style.display='block';document.getElementById('newForm').scrollIntoView({behavior:'smooth'})" style="background:#C8410A;color:#fff;border:none;border-radius:12px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">+ إضافة ملعب</button>
+  </div>
+  <div id="cList">
+
+    <div class="card" style="margin-bottom:14px;" id="ct1">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:48px;height:48px;border-radius:14px;background:#009E8218;display:flex;align-items:center;justify-content:center;font-size:26px;" id="ci1">🎾</div>
+          <div><div style="font-size:15px;font-weight:800;" id="cn1">ملعب بادل 1</div><div style="font-size:12px;color:#8A7868;" id="cs1">بادل · 240 ريال/ساعة</div></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;"><span class="badge" id="cst1b" style="background:#1A7A4A18;color:#1A7A4A;">● نشط</span><button onclick="togEdit('e1')" style="background:#F7F4F0;border:1px solid #EAE4DC;border-radius:8px;padding:5px 12px;font-size:12px;cursor:pointer;font-family:inherit;">تعديل</button></div>
+      </div>
+      <div id="e1" style="display:none;background:#F7F4F0;border-radius:12px;padding:16px;margin-top:14px;">
+        <div class="frow"><div class="fg"><label>اسم الملعب</label><input type="text" id="en1" value="ملعب بادل 1"></div><div class="fg"><label>نوع الرياضة</label><select id="esp1"><option value="بادل" selected>🎾 بادل</option><option value="كرة قدم">⚽ كرة قدم</option><option value="تنس">🎾 تنس</option><option value="سلة">🏀 سلة</option></select></div></div>
+        <div class="frow"><div class="fg"><label>السعر/ساعة (ريال)</label><input type="number" id="epr1" value="240"></div><div class="fg"><label>الحالة</label><select id="est1"><option value="نشط" selected>● نشط</option><option value="مغلق">● مغلق</option><option value="صيانة">🔧 صيانة</option></select></div></div>
+        <div style="display:flex;gap:10px;"><button onclick="saveC(1)" style="flex:2;padding:10px;background:#1A7A4A;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">حفظ ✓</button><button onclick="togEdit('e1')" style="flex:1;padding:10px;background:#EAE4DC;color:#8A7868;border:none;border-radius:10px;font-size:13px;cursor:pointer;font-family:inherit;">إلغاء</button></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;" id="ct2">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:48px;height:48px;border-radius:14px;background:#009E8218;display:flex;align-items:center;justify-content:center;font-size:26px;" id="ci2">🎾</div>
+          <div><div style="font-size:15px;font-weight:800;" id="cn2">ملعب بادل 2</div><div style="font-size:12px;color:#8A7868;" id="cs2">بادل · 240 ريال/ساعة</div></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;"><span class="badge" id="cst2b" style="background:#1A7A4A18;color:#1A7A4A;">● نشط</span><button onclick="togEdit('e2')" style="background:#F7F4F0;border:1px solid #EAE4DC;border-radius:8px;padding:5px 12px;font-size:12px;cursor:pointer;font-family:inherit;">تعديل</button></div>
+      </div>
+      <div id="e2" style="display:none;background:#F7F4F0;border-radius:12px;padding:16px;margin-top:14px;">
+        <div class="frow"><div class="fg"><label>اسم الملعب</label><input type="text" id="en2" value="ملعب بادل 2"></div><div class="fg"><label>نوع الرياضة</label><select id="esp2"><option value="بادل" selected>🎾 بادل</option><option value="كرة قدم">⚽ كرة قدم</option><option value="تنس">🎾 تنس</option><option value="سلة">🏀 سلة</option></select></div></div>
+        <div class="frow"><div class="fg"><label>السعر/ساعة (ريال)</label><input type="number" id="epr2" value="240"></div><div class="fg"><label>الحالة</label><select id="est2"><option value="نشط" selected>● نشط</option><option value="مغلق">● مغلق</option><option value="صيانة">🔧 صيانة</option></select></div></div>
+        <div style="display:flex;gap:10px;"><button onclick="saveC(2)" style="flex:2;padding:10px;background:#1A7A4A;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">حفظ ✓</button><button onclick="togEdit('e2')" style="flex:1;padding:10px;background:#EAE4DC;color:#8A7868;border:none;border-radius:10px;font-size:13px;cursor:pointer;font-family:inherit;">إلغاء</button></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;" id="ct3">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:48px;height:48px;border-radius:14px;background:#D4820A18;display:flex;align-items:center;justify-content:center;font-size:26px;" id="ci3">⚽</div>
+          <div><div style="font-size:15px;font-weight:800;" id="cn3">ملعب كرة القدم</div><div style="font-size:12px;color:#8A7868;" id="cs3">كرة قدم · 300 ريال/ساعة</div></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;"><span class="badge" id="cst3b" style="background:#1A7A4A18;color:#1A7A4A;">● نشط</span><button onclick="togEdit('e3')" style="background:#F7F4F0;border:1px solid #EAE4DC;border-radius:8px;padding:5px 12px;font-size:12px;cursor:pointer;font-family:inherit;">تعديل</button></div>
+      </div>
+      <div id="e3" style="display:none;background:#F7F4F0;border-radius:12px;padding:16px;margin-top:14px;">
+        <div class="frow"><div class="fg"><label>اسم الملعب</label><input type="text" id="en3" value="ملعب كرة القدم"></div><div class="fg"><label>نوع الرياضة</label><select id="esp3"><option value="بادل">🎾 بادل</option><option value="كرة قدم" selected>⚽ كرة قدم</option><option value="تنس">🎾 تنس</option><option value="سلة">🏀 سلة</option></select></div></div>
+        <div class="frow"><div class="fg"><label>السعر/ساعة (ريال)</label><input type="number" id="epr3" value="300"></div><div class="fg"><label>الحالة</label><select id="est3"><option value="نشط" selected>● نشط</option><option value="مغلق">● مغلق</option><option value="صيانة">🔧 صيانة</option></select></div></div>
+        <div style="display:flex;gap:10px;"><button onclick="saveC(3)" style="flex:2;padding:10px;background:#1A7A4A;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">حفظ ✓</button><button onclick="togEdit('e3')" style="flex:1;padding:10px;background:#EAE4DC;color:#8A7868;border:none;border-radius:10px;font-size:13px;cursor:pointer;font-family:inherit;">إلغاء</button></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;" id="ct4">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:48px;height:48px;border-radius:14px;background:#5B3FCC18;display:flex;align-items:center;justify-content:center;font-size:26px;" id="ci4">🎾</div>
+          <div><div style="font-size:15px;font-weight:800;" id="cn4">ملعب تنس 1</div><div style="font-size:12px;color:#8A7868;" id="cs4">تنس · 280 ريال/ساعة</div></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;"><span class="badge" id="cst4b" style="background:#B8860A18;color:#B8860A;">🔧 صيانة</span><button onclick="togEdit('e4')" style="background:#F7F4F0;border:1px solid #EAE4DC;border-radius:8px;padding:5px 12px;font-size:12px;cursor:pointer;font-family:inherit;">تعديل</button></div>
+      </div>
+      <div id="e4" style="display:none;background:#F7F4F0;border-radius:12px;padding:16px;margin-top:14px;">
+        <div class="frow"><div class="fg"><label>اسم الملعب</label><input type="text" id="en4" value="ملعب تنس 1"></div><div class="fg"><label>نوع الرياضة</label><select id="esp4"><option value="بادل">🎾 بادل</option><option value="كرة قدم">⚽ كرة قدم</option><option value="تنس" selected>🎾 تنس</option><option value="سلة">🏀 سلة</option></select></div></div>
+        <div class="frow"><div class="fg"><label>السعر/ساعة (ريال)</label><input type="number" id="epr4" value="280"></div><div class="fg"><label>الحالة</label><select id="est4"><option value="نشط">● نشط</option><option value="مغلق">● مغلق</option><option value="صيانة" selected>🔧 صيانة</option></select></div></div>
+        <div style="display:flex;gap:10px;"><button onclick="saveC(4)" style="flex:2;padding:10px;background:#1A7A4A;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">حفظ ✓</button><button onclick="togEdit('e4')" style="flex:1;padding:10px;background:#EAE4DC;color:#8A7868;border:none;border-radius:10px;font-size:13px;cursor:pointer;font-family:inherit;">إلغاء</button></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Add new court -->
+  <div id="newForm" style="display:none;background:#fff;border:2px dashed #C8410A66;border-radius:16px;padding:20px;margin-top:8px;">
+    <div style="font-size:14px;font-weight:700;color:#C8410A;margin-bottom:16px;">+ إضافة ملعب جديد</div>
+    <div class="frow">
+      <div class="fg"><label>اسم الملعب</label><input type="text" id="nName" placeholder="مثال: ملعب بادل 3"></div>
+      <div class="fg"><label>نوع الرياضة</label><select id="nSport"><option value="بادل">🎾 بادل</option><option value="كرة قدم">⚽ كرة قدم</option><option value="تنس">🎾 تنس</option><option value="سلة">🏀 سلة</option><option value="طائرة">🏐 طائرة</option></select></div>
+    </div>
+    <!-- Pricing by duration -->
+    <div style="margin-bottom:16px;">
+      <label style="display:block;font-size:12px;color:#8A7868;font-weight:600;margin-bottom:10px;">الأسعار حسب مدة الحجز</label>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:#F7F4F0;border-radius:10px;border:1px solid #EAE4DC;">
+          <input type="checkbox" id="chk60" style="width:18px;height:18px;cursor:pointer;accent-color:#C8410A;" onchange="togPrice('p60',this)">
+          <label for="chk60" style="font-size:13px;font-weight:700;color:#1C1410;cursor:pointer;flex:1;">60 دقيقة</label>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <input type="number" id="p60" placeholder="السعر" disabled style="width:110px;padding:7px 10px;border-radius:8px;border:1px solid #EAE4DC;font-size:13px;color:#1C1410;background:#fff;outline:none;direction:rtl;opacity:.4;">
+            <span style="font-size:12px;color:#8A7868;">ريال</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:#F7F4F0;border-radius:10px;border:1px solid #EAE4DC;">
+          <input type="checkbox" id="chk90" style="width:18px;height:18px;cursor:pointer;accent-color:#C8410A;" onchange="togPrice('p90',this)">
+          <label for="chk90" style="font-size:13px;font-weight:700;color:#1C1410;cursor:pointer;flex:1;">90 دقيقة</label>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <input type="number" id="p90" placeholder="السعر" disabled style="width:110px;padding:7px 10px;border-radius:8px;border:1px solid #EAE4DC;font-size:13px;color:#1C1410;background:#fff;outline:none;direction:rtl;opacity:.4;">
+            <span style="font-size:12px;color:#8A7868;">ريال</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:#F7F4F0;border-radius:10px;border:1px solid #EAE4DC;">
+          <input type="checkbox" id="chk120" style="width:18px;height:18px;cursor:pointer;accent-color:#C8410A;" onchange="togPrice('p120',this)">
+          <label for="chk120" style="font-size:13px;font-weight:700;color:#1C1410;cursor:pointer;flex:1;">120 دقيقة</label>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <input type="number" id="p120" placeholder="السعر" disabled style="width:110px;padding:7px 10px;border-radius:8px;border:1px solid #EAE4DC;font-size:13px;color:#1C1410;background:#fff;outline:none;direction:rtl;opacity:.4;">
+            <span style="font-size:12px;color:#8A7868;">ريال</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fg" style="margin-bottom:16px;"><label>الحالة</label><select id="nStatus"><option value="نشط">● نشط</option><option value="مغلق">● مغلق</option></select></div>
+    <div style="display:flex;gap:10px;">
+      <button onclick="addCourt()" style="flex:2;padding:10px;background:#C8410A;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">إضافة الملعب</button>
+      <button onclick="document.getElementById('newForm').style.display='none'" style="flex:1;padding:10px;background:#EAE4DC;color:#8A7868;border:none;border-radius:10px;font-size:13px;cursor:pointer;font-family:inherit;">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- SETTLEMENTS -->
+<div class="sc" id="csettle">
+  <div style="margin-bottom:24px;"><div style="font-size:22px;font-weight:900;">التسويات المالية</div><div style="font-size:13px;color:#8A7868;">الإيرادات القادمة من Corpact</div></div>
+  <div class="stat-row">
+    <div class="stat" style="border-top:3px solid #B8860A;"><div style="font-size:24px;margin-bottom:8px;">💰</div><div style="font-size:26px;font-weight:900;color:#B8860A;">3,960 ر</div><div style="font-size:12px;font-weight:600;">إجمالي الإيرادات</div></div>
+    <div class="stat" style="border-top:3px solid #1A7A4A;"><div style="font-size:24px;margin-bottom:8px;">✅</div><div style="font-size:26px;font-weight:900;color:#1A7A4A;">1,920 ر</div><div style="font-size:12px;font-weight:600;">مستلم</div></div>
+    <div class="stat" style="border-top:3px solid #1A5FAB;"><div style="font-size:24px;margin-bottom:8px;">⏳</div><div style="font-size:26px;font-weight:900;color:#1A5FAB;">2,040 ر</div><div style="font-size:12px;font-weight:600;">في الطريق</div></div>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th>الشركة</th><th>الحجوزات</th><th>المبلغ</th><th>الحالة</th></tr></thead>
+      <tbody>
+        <tr><td><div style="font-size:13px;font-weight:700;">شركة التقنية المتقدمة</div><div style="font-size:11px;color:#8A7868;">1 أبريل</div></td><td style="font-weight:700;">8 حجوزات</td><td style="font-size:16px;font-weight:900;color:#1A7A4A;">1,920 ريال</td><td><span class="badge" style="background:#1A7A4A18;color:#1A7A4A;">مستلم</span></td></tr>
+        <tr><td><div style="font-size:13px;font-weight:700;">شركة الأفق للاستشارات</div><div style="font-size:11px;color:#8A7868;">1 أبريل</div></td><td style="font-weight:700;">5 حجوزات</td><td style="font-size:16px;font-weight:900;color:#1A7A4A;">1,200 ريال</td><td><span class="badge" style="background:#B8860A18;color:#B8860A;">معلق</span></td></tr>
+        <tr><td><div style="font-size:13px;font-weight:700;">بنك الجزيرة</div><div style="font-size:11px;color:#8A7868;">1 أبريل</div></td><td style="font-weight:700;">3 حجوزات</td><td style="font-size:16px;font-weight:900;color:#1A7A4A;">840 ريال</td><td><span class="badge" style="background:#B8860A18;color:#B8860A;">معلق</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="background:#1A5FAB18;border:1px solid #1A5FAB33;border-radius:14px;padding:14px 18px;display:flex;gap:12px;">
+    <div style="font-size:22px;">ℹ️</div>
+    <div><div style="font-size:13px;font-weight:700;color:#1A5FAB;margin-bottom:4px;">كيف تعمل التسويات؟</div><div style="font-size:12px;color:#4A3828;line-height:1.6;">بعد خصم عمولة المنصة (10%)، يُحول الصافي لحسابك خلال 3 أيام عمل من تاريخ الفعالية.</div></div>
+  </div>
+</div>
+
+</div>
+<script>
+var sIcons={بادل:'🎾','كرة قدم':'⚽',تنس:'🎾',سلة:'🏀',طائرة:'🏐'};
+var sColors={بادل:'#009E82','كرة قدم':'#D4820A',تنس:'#5B3FCC',سلة:'#E03050',طائرة:'#1A5FAB'};
+var nc=5;
+
+function cgo(id,el){
+  document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  if(el){document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));el.classList.add('on');}
+  else{var m=Array.from(document.querySelectorAll('.ni')).find(n=>n.getAttribute('onclick')&&n.getAttribute('onclick').includes(id));if(m){document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));m.classList.add('on');}}
+}
+function togSB(){
+  var s=document.getElementById('sb');s.classList.toggle('small');
+  s.querySelector('.tog').textContent=s.classList.contains('small')?'←':'→';
+  document.querySelectorAll('.nl').forEach(n=>n.style.display=s.classList.contains('small')?'none':'');
+}
+function cf(btn,f){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  document.querySelectorAll('.req').forEach(r=>r.style.display=(f==='all'||r.dataset.s===f)?'block':'none');
+}
+function togAlt(n){var e=document.getElementById('af'+n);e.style.display=e.style.display==='none'?'block':'none';}
+function accReq(n){
+  document.getElementById('ra'+n).style.display='none';
+  document.getElementById('af'+n).style.display='none';
+  document.getElementById('rs'+n).style.display='block';
+  document.getElementById('rs'+n).innerHTML='<div style="background:#1A7A4A18;border:1px solid #1A7A4A33;border-radius:10px;padding:12px 16px;font-size:13px;color:#1A7A4A;font-weight:700;">✅ تم قبول الحجز — سيصل تأكيد للموظفين</div>';
+  var c=document.getElementById('rs'+n).closest('.req');
+  c.dataset.s='مقبول';c.style.borderRightColor='#1A7A4A';
+  c.querySelector('.r-status').style.background='#1A7A4A18';c.querySelector('.r-status').style.color='#1A7A4A';c.querySelector('.r-status').textContent='✅ مقبول';
+  updPend();
+}
+function rejReq(n){
+  document.getElementById('ra'+n).style.display='none';
+  document.getElementById('af'+n).style.display='none';
+  document.getElementById('rs'+n).style.display='block';
+  document.getElementById('rs'+n).innerHTML='<div style="background:#C8410A18;border:1px solid #C8410A33;border-radius:10px;padding:12px 16px;font-size:13px;color:#C8410A;font-weight:700;">❌ تم رفض الطلب</div>';
+  var c=document.getElementById('rs'+n).closest('.req');
+  c.dataset.s='مرفوض';c.style.borderRightColor='#C8410A';
+  c.querySelector('.r-status').style.background='#C8410A18';c.querySelector('.r-status').style.color='#C8410A';c.querySelector('.r-status').textContent='❌ مرفوض';
+  updPend();
+}
+function subAlt(n){
+  var d=document.getElementById('ad'+n).value;
+  var t=document.getElementById('at'+n).value;
+  var c=document.getElementById('ac'+n).value;
+  var p=document.getElementById('ap'+n).value;
+  var notes=document.getElementById('an'+n).value;
+  var parts=[];
+  if(d) parts.push('📅 '+d);
+  if(t) parts.push('🕐 '+t);
+  if(c) parts.push('🏟️ '+c+' ملعب');
+  if(p) parts.push('💰 '+p+' ريال');
+  var html='<div style="background:#1A5FAB18;border:1px solid #1A5FAB33;border-radius:10px;padding:12px 16px;font-size:13px;color:#1A5FAB;font-weight:700;">🔄 تم إرسال وقت بديل<br><span style="font-size:12px;font-weight:400;color:#3D4F6B;">'+parts.join('  ·  ')+(notes?'<br>📝 '+notes:'')+'</span></div>';
+  document.getElementById('af'+n).style.display='none';
+  document.getElementById('ra'+n).style.display='none';
+  document.getElementById('rs'+n).style.display='block';
+  document.getElementById('rs'+n).innerHTML=html;
+  var card=document.getElementById('rs'+n).closest('.req');
+  card.dataset.s='وقت بديل';
+  card.querySelector('.r-status').style.background='#1A5FAB18';card.querySelector('.r-status').style.color='#1A5FAB';card.querySelector('.r-status').textContent='🔄 وقت بديل';
+  updPend();
+}
+function updPend(){
+  var p=document.querySelectorAll('.req[data-s="معلق"]').length;
+  document.getElementById('pBadge').textContent=p;
+  document.getElementById('dPend').textContent=p;
+  document.getElementById('rSub').textContent=p+' طلبات معلقة من أصل '+document.querySelectorAll('.req').length;
+}
+
+function togEdit(id){var e=document.getElementById(id);e.style.display=e.style.display==='none'?'block':'none';}
+function saveC(n){
+  var name=document.getElementById('en'+n).value;
+  var sport=document.getElementById('esp'+n).value;
+  var price=document.getElementById('epr'+n).value;
+  var status=document.getElementById('est'+n).value;
+  document.getElementById('cn'+n).textContent=name;
+  document.getElementById('cs'+n).textContent=sport+' · '+price+' ريال/ساعة';
+  document.getElementById('ci'+n).textContent=sIcons[sport]||'🏟️';
+  document.getElementById('ci'+n).style.background=(sColors[sport]||'#8A7868')+'18';
+  var badge=document.getElementById('cst'+n+'b');
+  if(status==='نشط'){badge.style.background='#1A7A4A18';badge.style.color='#1A7A4A';badge.textContent='● نشط';}
+  else if(status==='مغلق'){badge.style.background='#C8410A18';badge.style.color='#C8410A';badge.textContent='● مغلق';}
+  else{badge.style.background='#B8860A18';badge.style.color='#B8860A';badge.textContent='🔧 صيانة';}
+  togEdit('e'+n);
+  var msg=document.createElement('div');
+  msg.style.cssText='background:#1A7A4A18;border:1px solid #1A7A4A33;border-radius:8px;padding:7px 12px;font-size:12px;color:#1A7A4A;font-weight:600;margin-top:10px;';
+  msg.textContent='✓ تم حفظ التعديلات';
+  document.getElementById('ct'+n).appendChild(msg);
+  setTimeout(()=>msg.remove(),2500);
+}
+function togPrice(id,chk){
+  var inp=document.getElementById(id);
+  inp.disabled=!chk.checked;
+  inp.style.opacity=chk.checked?'1':'.4';
+  inp.closest('div').style.borderColor=chk.checked?'#C8410A':'#EAE4DC';
+  inp.closest('div').style.background=chk.checked?'#C8410A08':'#F7F4F0';
+  if(chk.checked) inp.focus();
+}
+function addCourt(){
+  var name=document.getElementById('nName').value||'ملعب جديد';
+  var sport=document.getElementById('nSport').value;
+  var status=document.getElementById('nStatus').value;
+  var icon=sIcons[sport]||'🏟️';
+  var color=sColors[sport]||'#8A7868';
+  // collect prices
+  var prices=[];
+  if(document.getElementById('chk60').checked&&document.getElementById('p60').value) prices.push('60 د: '+document.getElementById('p60').value+' ر');
+  if(document.getElementById('chk90').checked&&document.getElementById('p90').value) prices.push('90 د: '+document.getElementById('p90').value+' ر');
+  if(document.getElementById('chk120').checked&&document.getElementById('p120').value) prices.push('120 د: '+document.getElementById('p120').value+' ر');
+  var priceStr=prices.length?prices.join(' · '):'لم يُحدد سعر';
+  var stBadge=status==='نشط'?'<span class="badge" style="background:#1A7A4A18;color:#1A7A4A;">● نشط</span>':'<span class="badge" style="background:#C8410A18;color:#C8410A;">● مغلق</span>';
+  var html='<div class="card" style="margin-bottom:14px;"><div style="display:flex;justify-content:space-between;align-items:center;"><div style="display:flex;align-items:center;gap:12px;"><div style="width:48px;height:48px;border-radius:14px;background:'+color+'18;display:flex;align-items:center;justify-content:center;font-size:26px;">'+icon+'</div><div><div style="font-size:15px;font-weight:800;">'+name+'</div><div style="font-size:11px;color:#8A7868;">'+sport+' · '+priceStr+'</div></div></div><div style="display:flex;gap:8px;align-items:center;">'+stBadge+'<button onclick="this.closest(\'.card\').remove()" style="background:#C8410A18;color:#C8410A;border:none;border-radius:8px;padding:5px 12px;font-size:12px;cursor:pointer;font-family:inherit;">حذف</button></div></div></div>';
+  document.getElementById('cList').insertAdjacentHTML('beforeend',html);
+  document.getElementById('newForm').style.display='none';
+  // reset
+  document.getElementById('nName').value='';
+  ['chk60','chk90','chk120'].forEach(id=>{document.getElementById(id).checked=false;});
+  ['p60','p90','p120'].forEach(id=>{var el=document.getElementById(id);el.value='';el.disabled=true;el.style.opacity='.4';el.closest('div').style.borderColor='#EAE4DC';el.closest('div').style.background='#F7F4F0';});
+}
+</script>
+</body></html>
