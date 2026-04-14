@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
+<!-- saved from url=(0043)file:///Users/khaled/Downloads/login_3.html -->
+<html lang="ar" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>كورباكت | Corpact</title>
 <style>
@@ -12,48 +12,41 @@ body{font-family:Tahoma,Arial,sans-serif;min-height:100vh;background:linear-grad
 .logo-ar{font-size:32px;font-weight:900;background:linear-gradient(90deg,#009E82,#D4820A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
 .logo-en{font-size:11px;letter-spacing:3px;color:rgba(255,255,255,.4);margin-top:2px;}
 .card{background:#fff;border-radius:24px;padding:36px 32px;box-shadow:0 24px 80px rgba(0,0,0,.4);}
-
-/* Portal selector */
-.portal-sel{margin-bottom:24px;}
-.portal-sel label{display:block;font-size:12px;color:#7A8BA8;font-weight:600;margin-bottom:10px;}
-.portal-btns{display:flex;gap:8px;}
+.sel-label{font-size:12px;color:#7A8BA8;font-weight:600;margin-bottom:10px;display:block;}
+.portal-btns{display:flex;gap:8px;margin-bottom:24px;}
 .pb{flex:1;padding:10px 6px;border-radius:12px;border:2px solid #E4E9F2;background:#fff;cursor:pointer;font-family:inherit;font-size:11px;font-weight:700;color:#7A8BA8;transition:all .15s;text-align:center;}
-.pb .pb-icon{font-size:20px;display:block;margin-bottom:4px;}
+.pb .ico{font-size:20px;display:block;margin-bottom:4px;}
 .pb.active-emp{border-color:#009E82;background:#009E8210;color:#009E82;}
 .pb.active-hr{border-color:#3B5BDB;background:#3B5BDB10;color:#3B5BDB;}
 .pb.active-club{border-color:#1C1410;background:#1C141010;color:#1C1410;}
-
-/* Form */
+.hint{font-size:12px;color:#7A8BA8;background:#F4F6FA;border-radius:10px;padding:8px 12px;margin-bottom:16px;line-height:1.5;}
+.demo-box{background:#F4F6FA;border:1px dashed #E4E9F2;border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:11px;color:#7A8BA8;line-height:1.8;}
 .field{margin-bottom:16px;}
 .field label{display:block;font-size:12px;color:#4A5C78;font-weight:600;margin-bottom:6px;}
 .field input{width:100%;padding:12px 14px;border:1px solid #E4E9F2;border-radius:12px;font-size:14px;color:#0F1923;background:#F4F6FA;outline:none;direction:ltr;font-family:inherit;transition:border-color .15s;}
 .field input:focus{border-color:#009E82;background:#fff;}
-.field input.hr-focus:focus{border-color:#3B5BDB;}
-.field input.club-focus:focus{border-color:#C8410A;}
-.field input[dir="rtl"]{direction:rtl;}
-
-.portal-hint{font-size:11px;color:#7A8BA8;background:#F4F6FA;border-radius:10px;padding:8px 12px;margin-bottom:20px;line-height:1.5;}
-
-.submit-btn{width:100%;padding:15px;border:none;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s;margin-bottom:16px;}
+.field input.hr-inp:focus{border-color:#3B5BDB;}
+.field input.cl-inp:focus{border-color:#C8410A;}
+#companyField{display:none;margin-bottom:16px;}
+#companyField label{display:block;font-size:12px;color:#4A5C78;font-weight:600;margin-bottom:6px;}
+#companyField input{width:100%;padding:12px 14px;border:1px solid #E4E9F2;border-radius:12px;font-size:14px;color:#0F1923;background:#F4F6FA;outline:none;direction:rtl;font-family:inherit;}
+#companyField input:focus{border-color:#3B5BDB;background:#fff;}
+.forgot{text-align:left;margin-bottom:20px;}
+.forgot a{font-size:12px;color:#7A8BA8;text-decoration:none;}
+.submit-btn{width:100%;padding:15px;border:none;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;margin-bottom:16px;transition:transform .15s;}
 .submit-btn:hover{transform:translateY(-1px);}
 .btn-emp{background:linear-gradient(135deg,#009E82,#00C49A);color:#fff;box-shadow:0 6px 20px rgba(0,158,130,.3);}
 .btn-hr{background:linear-gradient(135deg,#3B5BDB,#5B7EFF);color:#fff;box-shadow:0 6px 20px rgba(59,91,219,.3);}
 .btn-club{background:linear-gradient(135deg,#1C1410,#3A2820);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.3);}
-
 .divider{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
 .divider::before,.divider::after{content:'';flex:1;height:1px;background:#E4E9F2;}
 .divider span{font-size:11px;color:#7A8BA8;}
-
-.register-link{text-align:center;font-size:13px;color:#7A8BA8;}
-.register-link a{color:#009E82;font-weight:700;text-decoration:none;}
-.register-link a.hr-link{color:#3B5BDB;}
-.register-link a.club-link{color:#C8410A;}
-
-.error-msg{background:#E0305018;border:1px solid #E0305033;border-radius:10px;padding:10px 14px;font-size:13px;color:#E03050;font-weight:600;margin-bottom:14px;display:none;}
-
-/* Demo credentials hint */
-.demo-box{background:#F4F6FA;border:1px dashed #E4E9F2;border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:11px;color:#7A8BA8;line-height:1.8;}
-.demo-box strong{color:#4A5C78;font-size:11px;}
+.reg-link{text-align:center;font-size:13px;color:#7A8BA8;}
+.reg-link a{font-weight:700;text-decoration:none;}
+.a-emp{color:#009E82;}
+.a-hr{color:#3B5BDB;}
+.a-club{color:#C8410A;}
+.err{background:#E0305018;border:1px solid #E0305033;border-radius:10px;padding:10px 14px;font-size:13px;color:#E03050;font-weight:600;margin-bottom:14px;display:none;}
 </style>
 </head>
 <body>
@@ -62,158 +55,99 @@ body{font-family:Tahoma,Arial,sans-serif;min-height:100vh;background:linear-grad
     <div class="logo-ar">كورباكت</div>
     <div class="logo-en">CORPACT</div>
   </div>
-
   <div class="card">
-    <!-- Portal selector -->
-    <div class="portal-sel">
-      <label>اختر نوع حسابك</label>
-      <div class="portal-btns">
-        <button class="pb active-emp" onclick="setPortal('emp',this)">
-          <span class="pb-icon">👤</span>موظف
-        </button>
-        <button class="pb" onclick="setPortal('hr',this)">
-          <span class="pb-icon">📊</span>شركة — HR
-        </button>
-        <button class="pb" onclick="setPortal('club',this)">
-          <span class="pb-icon">🏟️</span>نادي
-        </button>
-      </div>
+    <span class="sel-label">اختر نوع حسابك</span>
+    <div class="portal-btns">
+      <button class="pb active-emp" id="btn-emp" onclick="setP(&#39;emp&#39;,this)"><span class="ico">👤</span>موظف</button>
+      <button class="pb" id="btn-hr" onclick="setP(&#39;hr&#39;,this)"><span class="ico">📊</span>شركة — HR</button>
+      <button class="pb" id="btn-club" onclick="setP(&#39;club&#39;,this)"><span class="ico">🏟️</span>نادي</button>
     </div>
-
-    <!-- Portal hint -->
-    <div class="portal-hint" id="hint">
-      سجّل دخولك ببريد شركتك للوصول إلى مجتمعاتك والفعاليات
-    </div>
-
-    <!-- Error -->
-    <div class="error-msg" id="errMsg">البريد الإلكتروني أو كلمة المرور غير صحيحة</div>
-
-    <!-- Demo credentials -->
-    <div class="demo-box" id="demoBox">
+    <div class="hint" id="hint">سجّل دخولك ببريد شركتك للوصول إلى مجتمعاتك والفعاليات</div>
+    <div class="err" id="err"></div>
+    <div class="demo-box" id="demo">
       <strong>بيانات تجريبية:</strong><br>
-      البريد: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="14757c797170546071777c777b3a777b79">[email&#160;protected]</a><br>
+      البريد: اكتب أي إيميل<br>
       كلمة المرور: 123456
     </div>
-
-    <!-- Form -->
-    <div id="companyField" style="display:none;">
-      <div class="field">
-        <label>اسم الشركة</label>
-        <input type="text" id="companyName" placeholder="شركة التقنية المتقدمة" dir="rtl">
-      </div>
+    <div id="companyField">
+      <label>اسم الشركة</label>
+      <input type="text" id="coName" placeholder="شركة التقنية المتقدمة">
     </div>
-
     <div class="field">
       <label>البريد الإلكتروني</label>
-      <input type="email" id="emailInput" placeholder="example@company.com" class="emp-input">
+      <input type="email" id="emailInp" placeholder="example@company.com" class="emp-inp">
     </div>
-
     <div class="field">
       <label>كلمة المرور</label>
-      <input type="password" id="passInput" placeholder="••••••••" class="emp-input">
+      <input type="password" id="passInp" placeholder="••••••••">
     </div>
-
-    <div style="text-align:left;margin-bottom:20px;">
-      <a href="#" style="font-size:12px;color:#7A8BA8;text-decoration:none;" id="forgotLink">نسيت كلمة المرور؟</a>
-    </div>
-
-    <button class="submit-btn btn-emp" id="loginBtn" onclick="doLogin()">
-      دخول
-    </button>
-
+    <div class="forgot"><a href="file:///Users/khaled/Downloads/login_3.html#">نسيت كلمة المرور؟</a></div>
+    <button class="submit-btn btn-emp" id="loginBtn" onclick="doLogin()">دخول — بوابة الموظف</button>
     <div class="divider"><span>أو</span></div>
-
-    <div class="register-link" id="regLink">
-      ليس لديك حساب؟ <a href="register-employee.html" id="regAnchor">سجّل الآن</a>
-    </div>
+    <div class="reg-link" id="regLink">ليس لديك حساب؟ <a href="file:///Users/khaled/Downloads/register-employee.html" class="a-emp">سجّل الآن</a></div>
   </div>
 </div>
-
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-var portal='emp';
-var portals={
+<script>
+var cur='emp';
+var cfg={
   emp:{
     hint:'سجّل دخولك ببريد شركتك للوصول إلى مجتمعاتك والفعاليات',
-    demo:'<strong>بيانات تجريبية:</strong><br>البريد: ahmed@techco.com<br>كلمة المرور: 123456',
-    btn:'btn-emp',btnText:'دخول — بوابة الموظف',
-    reg:'register-employee.html',regText:'ليس لديك حساب؟',regLinkText:'سجّل كموظف',regClass:'',
-    forgot:'نسيت كلمة المرور؟',
+    btn:'btn-emp',btnClass:'btn-emp',btnTxt:'دخول — بوابة الموظف',
     dest:'employee.html',
-    inputClass:'emp-input',focusClass:'',
-    emails:['ahmed@techco.com','sara@techco.com'],
+    reg:'ليس لديك حساب؟ <a href="register-employee.html" class="a-emp">سجّل كموظف</a>',
+    company:false
   },
   hr:{
     hint:'سجّل دخولك لإدارة مجتمعات موظفيك وميزانية الدعم',
-    demo:'<strong>بيانات تجريبية:</strong><br>البريد: hr@techco.com<br>كلمة المرور: 123456',
-    btn:'btn-hr',btnText:'دخول — بوابة HR',
-    reg:'register-company.html',regText:'شركة جديدة؟',regLinkText:'سجّل شركتك',regClass:'hr-link',
-    forgot:'نسيت كلمة المرور؟',
+    btn:'btn-hr',btnClass:'btn-hr',btnTxt:'دخول — بوابة HR',
     dest:'hr.html',
-    inputClass:'hr-input',focusClass:'hr-focus',
-    emails:['hr@techco.com','admin@techco.com'],
+    reg:'شركة جديدة؟ <a href="register-company.html" class="a-hr">سجّل شركتك</a>',
+    company:true
   },
   club:{
     hint:'سجّل دخولك لإدارة طلبات الحجز والتقويم والتسويات',
-    demo:'<strong>بيانات تجريبية:</strong><br>البريد: info@club.com<br>كلمة المرور: 123456',
-    btn:'btn-club',btnText:'دخول — بوابة النادي',
-    reg:'register-club.html',regText:'نادٍ جديد؟',regLinkText:'سجّل ناديك',regClass:'club-link',
-    forgot:'نسيت كلمة المرور؟',
+    btn:'btn-club',btnClass:'btn-club',btnTxt:'دخول — بوابة النادي',
     dest:'club.html',
-    inputClass:'club-input',focusClass:'club-focus',
-    emails:['info@club.com','manager@club.com'],
+    reg:'نادٍ جديد؟ <a href="register-club.html" class="a-club">سجّل ناديك</a>',
+    company:false
   }
 };
-
-function setPortal(p, btn){
-  portal=p;
-  var d=portals[p];
+function setP(p,el){
+  cur=p;
+  var c=cfg[p];
   // buttons
-  document.querySelectorAll('.pb').forEach(b=>b.className='pb');
-  btn.classList.add('active-'+p);
-  // hint
-  document.getElementById('hint').textContent=d.hint;
-  // demo
-  document.getElementById('demoBox').innerHTML=d.demo;
-  // submit btn
-  var lb=document.getElementById('loginBtn');
-  lb.className='submit-btn '+d.btn;
-  lb.textContent=d.btnText;
-  // register link
-  document.getElementById('regLink').innerHTML=d.regText+' <a href="'+d.reg+'" class="'+d.regClass+'">'+d.regLinkText+'</a>';
-  // company field
-  document.getElementById('companyField').style.display=p==='hr'?'block':'none';
-  // inputs focus class
-  document.querySelectorAll('#emailInput,#passInput').forEach(el=>{
-    el.className=d.focusClass;
+  document.querySelectorAll('.pb').forEach(function(b){
+    b.className='pb';
   });
+  el.classList.add('active-'+p);
+  // hint
+  document.getElementById('hint').textContent=c.hint;
+  // company field
+  document.getElementById('companyField').style.display=c.company?'block':'none';
+  // submit btn
+  var btn=document.getElementById('loginBtn');
+  btn.className='submit-btn '+c.btnClass;
+  btn.textContent=c.btnTxt;
+  // reg link
+  document.getElementById('regLink').innerHTML=c.reg;
   // clear error
-  document.getElementById('errMsg').style.display='none';
-  // placeholder email
-  document.getElementById('emailInput').placeholder=d.emails[0];
+  document.getElementById('err').style.display='none';
 }
-
 function doLogin(){
-  var email=document.getElementById('emailInput').value.trim();
-  var pass=document.getElementById('passInput').value;
-  var err=document.getElementById('errMsg');
+  var email=document.getElementById('emailInp').value.trim();
+  var pass=document.getElementById('passInp').value;
+  var err=document.getElementById('err');
   err.style.display='none';
+  if(!email){err.textContent='يرجى إدخال البريد الإلكتروني';err.style.display='block';return;}
+  if(!pass){err.textContent='يرجى إدخال كلمة المرور';err.style.display='block';return;}
+  if(pass.length<6){err.textContent='كلمة المرور قصيرة جداً';err.style.display='block';return;}
+  var btn=document.getElementById('loginBtn');
+  btn.textContent='جاري الدخول...';
+  btn.style.opacity='.7';
+  setTimeout(function(){window.location.href=cfg[cur].dest;},800);
+}
+document.addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
+</script>
 
-  if(!email||!pass){
-    err.textContent='يرجى إدخال البريد الإلكتروني وكلمة المرور';
-    err.style.display='block';
-    return;
-  }
 
-  // Demo: accept any email with password 123456, or the demo emails
-  var d=portals[portal];
-  var validEmail=d.emails.includes(email)||email.includes('@');
-  var validPass=pass==='123456'||pass.length>=6;
-
-  if(validEmail&&validPass){
-    // animate btn
-    var btn=document.getElementById('loginBtn');
-    btn.textContent='جاري الدخول...';
-    btn.style.opacity='.7';
-    setTimeout(()=>{ window.location.href=d.dest; },800);
-  } else {
-    err.textContent='البريد الإلكتروني أو كلمة المرور غير صحيحة';
+</body></html>
